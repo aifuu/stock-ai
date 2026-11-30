@@ -1,0 +1,211 @@
+{
+ "schema": 1,
+ "date": "2026-11-30",
+ "generated_at": "2026-11-30T15:51:44+09:00",
+ "decision": {
+  "date": "2026-11-30",
+  "trend": "down",
+  "trend_reason": "MA5=58130.0 < MA20=59496.9",
+  "trend_data_as_of": "2026-11-29",
+  "ma_short": 58130.0,
+  "ma_long": 59496.9,
+  "last_confirmed_close": 58970.0,
+  "last_confirmed_change_pct": 0.0,
+  "policy_file": "strategy_policy.json",
+  "policy_hash": "cf106bdc4c56",
+  "entry_allowed": true,
+  "entry_block_reason": null,
+  "intraday_crash_brake": false,
+  "crash_brake_reason": null
+ },
+ "closed_today": [
+  {
+   "track": "top1",
+   "ticker": "4062.T",
+   "company": "イビデン",
+   "direction": "SHORT",
+   "entry_date": "2026-11-27",
+   "entry_time": "09:20",
+   "entry_price": 4712.0,
+   "exit_date": "2026-11-30",
+   "exit_time": "09:40",
+   "exit_price": 5411.069222054433,
+   "shares": 200.0,
+   "result": "SL",
+   "pnl": -140927.38202531266
+  },
+  {
+   "track": "macd_top",
+   "ticker": "4307.T",
+   "company": "野村総合研究所",
+   "direction": "LONG",
+   "entry_date": "2026-11-27",
+   "entry_time": null,
+   "entry_price": 6689.0,
+   "exit_date": "2026-11-30",
+   "exit_time": null,
+   "exit_price": 6645.0,
+   "shares": 100.0,
+   "result": "SL",
+   "pnl": -5133.37
+  },
+  {
+   "track": "macd_bottom",
+   "ticker": "4704.T",
+   "company": "トレンドマイクロ",
+   "direction": "LONG",
+   "entry_date": "2026-11-25",
+   "entry_time": null,
+   "entry_price": 7685.0,
+   "exit_date": "2026-11-30",
+   "exit_time": null,
+   "exit_price": 7575.0,
+   "shares": 100.0,
+   "result": "HOLD_LIMIT",
+   "pnl": -11839.3
+  }
+ ],
+ "pnl_by_track": {
+  "top1": -140927.38,
+  "macd_top": -5133.37,
+  "macd_bottom": -11839.3
+ },
+ "losses": [
+  {
+   "track": "top1",
+   "ticker": "4062.T",
+   "company": "イビデン",
+   "direction": "SHORT",
+   "entry_date": "2026-11-27",
+   "entry_time": "09:20",
+   "entry_price": 4712.0,
+   "exit_date": "2026-11-30",
+   "exit_time": "09:40",
+   "exit_price": 5411.069222054433,
+   "shares": 200.0,
+   "result": "SL",
+   "pnl": -140927.38202531266
+  },
+  {
+   "track": "macd_top",
+   "ticker": "4307.T",
+   "company": "野村総合研究所",
+   "direction": "LONG",
+   "entry_date": "2026-11-27",
+   "entry_time": null,
+   "entry_price": 6689.0,
+   "exit_date": "2026-11-30",
+   "exit_time": null,
+   "exit_price": 6645.0,
+   "shares": 100.0,
+   "result": "SL",
+   "pnl": -5133.37
+  },
+  {
+   "track": "macd_bottom",
+   "ticker": "4704.T",
+   "company": "トレンドマイクロ",
+   "direction": "LONG",
+   "entry_date": "2026-11-25",
+   "entry_time": null,
+   "entry_price": 7685.0,
+   "exit_date": "2026-11-30",
+   "exit_time": null,
+   "exit_price": 7575.0,
+   "shares": 100.0,
+   "result": "HOLD_LIMIT",
+   "pnl": -11839.3
+  }
+ ],
+ "positions": [
+  {
+   "ticker": "3099.T",
+   "company": "三越伊勢丹ホールディングス",
+   "entry_date": "2026-11-30",
+   "entry_price": 1894.0,
+   "shares": 500,
+   "tp": 1974.2773013899578,
+   "sl": 1848.1272563485954,
+   "track": "macd_mid",
+   "direction": "LONG"
+  }
+ ],
+ "capital": {
+  "top1": {
+   "capital": 1239528.8017230972,
+   "peak": 1380456.1837484099,
+   "dd_pct": 10.209
+  },
+  "macd_top": {
+   "capital": 1058688.2550000001,
+   "peak": 1115745.4725000001,
+   "dd_pct": 5.114
+  },
+  "macd_mid": {
+   "capital": 1056052.4525000001,
+   "peak": 1056052.4525000001,
+   "dd_pct": 0.0
+  },
+  "macd_bottom": {
+   "capital": 980657.735,
+   "peak": 1042215.6075,
+   "dd_pct": 5.906
+  }
+ },
+ "history_counts": {
+  "top1": 22,
+  "daytrade": 43,
+  "macd_top": 20,
+  "macd_mid": 8,
+  "macd_bottom": 7
+ },
+ "cadence": {
+  "status": "ok",
+  "commits": 91,
+  "first": "08:12",
+  "last": "15:30",
+  "max_gap_min": 6,
+  "gaps_over_threshold": [],
+  "threshold_min": 12
+ },
+ "previous_outlook_grade": {
+  "status": "graded",
+  "previous_date": "2026-11-27",
+  "trend": {
+   "predicted": "down",
+   "actual": "down",
+   "hit": true
+  },
+  "expected_closes": [
+   {
+    "track": "top1",
+    "ticker": "4062.T",
+    "closed": true,
+    "still_open": false
+   }
+  ],
+  "unexpected_closes": [
+   {
+    "track": "macd_bottom",
+    "ticker": "4704.T"
+   },
+   {
+    "track": "macd_top",
+    "ticker": "4307.T"
+   }
+  ],
+  "closes_hit": 1,
+  "closes_expected": 1
+ },
+ "review": {
+  "kaiko": "本日(2026-11-30)、3トラックで損失が発生した。①TOP1: イビデン(4062.T)を2026-11-27 09:20に4712円でSHORT建て(200株、投入94.24万円)、週末を挟み11-30 09:40に5411.07円でストップロス着地、-140,927円(-14.95%)。建て時はAI上昇28.6%/下落28.6%とほぼ五分五分の弱シグナル(score65.8、RSI32.0=売られ過ぎ)で『下落トレンド・日経下落』判定によるショートだったが、週末を挟んで同社株が地合いに逆行して急騰しSL(建値+ATR1.0倍=5411円)に抵触した。②macd_top: 野村総合研究所(4307.T)を11-27にLONG6689円で建て、11-30に6645円でSL、-5,133円。③macd_bottom: トレンドマイクロ(4704.T)を11-25にLONG7685円で建て、保有上限3営業日に達し11-30に7575円で強制決済(HOLD_LIMIT)、-11,839円。本日の先物トレンド判定は『down』(MA5=58130.0 < MA20=59496.9、前営業日11-29終値基準)で、TOP1のSHORT方向自体は地合い判定と一致していたが、個別銘柄(イビデン=AI/半導体関連の値がさ株)が地合いに逆行して急騰したことが主因。macd勢の2件は方向判定とは別に、ATR SLおよび保有日数上限というポジション管理ルールに則った決済であり、地合いとのズレが主因ではない。",
+  "tenbou": "翌営業日(2026-12-01)は、現時点で確認できる先物MA5=58130.0 < MA20=59496.9(11-29時点)が継続しており、急騰補助(+1.5%以上)・急落補助(-1.5%以下)に該当する材料も直近ログ上は確認できないため、トレンド判定は『down』継続が濃厚と見積もる(ただし本日11-30の終値確定後に再計算されるため確定ではない)。保有中ポジションはmacd_midのみ(三越伊勢丹HD 3099.T、本日11-30 LONG建て、entry1894円、TP1974.28円/SL1848.13円)で、保有上限3営業日(12-03頃)には達しないため翌営業日の強制決済の可能性は低い。TOP1・daytrade・macd_top・macd_bottomは本日時点で保有ゼロ。",
+  "kensho": "価格照合はyfinance経由のAPIアクセスがプロキシに403で拒否されたため実施不可(fc.yahoo.com/query系ホストへの接続がセッションのネットワークポリシーで許可されていない)。そのためログ記録内の整合性のみで検証した。TOP1(4062.T)はexit_price(5411.069222...)が『entry+ATR×SL倍率(1.0)』の計算値と完全一致しており、ギャップなしのSL庫内約定として整合。macd_top(4307.T)はexit_price(6645)が計算上のSL(6660.26)よりも下にあり、これは2026-11-10修正(c8d8866)の『始値ギャップ時は始値決済』ルールと整合する挙動(寄り付きがSLを割り込んで下にギャップし、始値で約定したと解釈できる)。macd_bottom(4704.T)はSL/TPに未到達のままhold_days=3でHOLD_LIMIT決済となっており、保有上限ルールどおり。3件ともルールどおりの動きでバグの疑いは無いと判断するが、実際の日中足レンジとの最終照合は未検証のまま。",
+  "price_verified": "unverified",
+  "price_unverified_reason": "yfinance経由のYahoo Financeホスト(fc.yahoo.com等)への接続がエージェントプロキシのネットワークポリシーで403拒否されたため、実際の日足/5分足レンジとの直接照合ができなかった。ログ内部の計算整合性(ATRベースのTP/SL計算値と記録値の一致、ギャップ決済ルールとの整合)のみで代替確認した。",
+  "outlook": {
+   "next_trend": "down",
+   "expected_closes": []
+  }
+ }
+}
