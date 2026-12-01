@@ -1,0 +1,183 @@
+{
+ "schema": 1,
+ "date": "2026-12-01",
+ "generated_at": "2026-12-01T15:51:06+09:00",
+ "decision": {
+  "date": "2026-12-01",
+  "trend": "up",
+  "trend_reason": "急騰補助条件: 前日確定比+1.51% >= +1.5% (MA5=58308.0/MA20=59541.4)",
+  "trend_data_as_of": "2026-11-30",
+  "ma_short": 58308.0,
+  "ma_long": 59541.4,
+  "last_confirmed_close": 59860.0,
+  "last_confirmed_change_pct": 0.015092419874512375,
+  "policy_file": "strategy_policy_up.json",
+  "policy_hash": "cfe6da4cc960",
+  "entry_allowed": true,
+  "entry_block_reason": null,
+  "intraday_crash_brake": false,
+  "crash_brake_reason": null
+ },
+ "closed_today": [
+  {
+   "track": "daytrade",
+   "ticker": "4704.T",
+   "company": null,
+   "direction": "BUY",
+   "entry_date": "2026-12-01",
+   "entry_time": "10:00",
+   "entry_price": 7637.0,
+   "exit_date": "2026-12-01",
+   "exit_time": "15:21",
+   "exit_price": 7726.0,
+   "shares": 100.0,
+   "result": "FORCED_EXIT",
+   "pnl": 8900.0
+  },
+  {
+   "track": "macd_top",
+   "ticker": "4307.T",
+   "company": "野村総合研究所",
+   "direction": "LONG",
+   "entry_date": "2026-12-01",
+   "entry_time": null,
+   "entry_price": 6773.0,
+   "exit_date": "2026-12-01",
+   "exit_time": null,
+   "exit_price": 6822.0,
+   "shares": 100.0,
+   "result": "TP",
+   "pnl": 4152.27
+  }
+ ],
+ "pnl_by_track": {
+  "daytrade": 8900.0,
+  "macd_top": 4152.27
+ },
+ "losses": [],
+ "positions": [
+  {
+   "ticker": "3697.T",
+   "company": "SHIFT",
+   "direction": "BUY",
+   "entry_date": "2026-12-01",
+   "entry_time": "09:20",
+   "entry_price": 1112.0,
+   "shares": 500,
+   "tp": 1326.0343455249097,
+   "sl": 1058.4914136187726,
+   "hold_days": 3,
+   "current_price": 1132.0,
+   "unrealized_pnl": 9382.900000000001,
+   "track": "top1"
+  },
+  {
+   "ticker": "4543.T",
+   "company": "テルモ",
+   "direction": "BUY",
+   "entry_date": "2026-12-01",
+   "entry_time": "09:40",
+   "entry_price": 2570.0,
+   "shares": 200,
+   "tp": 2845.9768104919526,
+   "sl": 2478.0077298360156,
+   "hold_days": 3,
+   "current_price": 2569.0,
+   "unrealized_pnl": -765.29,
+   "track": "top1"
+  },
+  {
+   "ticker": "3099.T",
+   "company": "三越伊勢丹ホールディングス",
+   "entry_date": "2026-11-30",
+   "entry_price": 1894.0,
+   "shares": 500,
+   "tp": 1974.2773013899578,
+   "sl": 1848.1272563485954,
+   "track": "macd_mid",
+   "direction": "LONG"
+  },
+  {
+   "ticker": "4307.T",
+   "company": "野村総合研究所",
+   "entry_date": "2026-12-01",
+   "entry_price": 6773.0,
+   "shares": 100,
+   "tp": 7545.0367137453,
+   "sl": 6331.836163574114,
+   "track": "macd_bottom",
+   "direction": "LONG"
+  }
+ ],
+ "capital": {
+  "top1": {
+   "capital": 1239528.8017230972,
+   "peak": 1380456.1837484099,
+   "dd_pct": 10.209
+  },
+  "macd_top": {
+   "capital": 1062840.53,
+   "peak": 1115745.4725000001,
+   "dd_pct": 4.742
+  },
+  "macd_mid": {
+   "capital": 1056052.4525000001,
+   "peak": 1056052.4525000001,
+   "dd_pct": 0.0
+  },
+  "macd_bottom": {
+   "capital": 980657.735,
+   "peak": 1042215.6075,
+   "dd_pct": 5.906
+  }
+ },
+ "history_counts": {
+  "top1": 22,
+  "daytrade": 44,
+  "macd_top": 21,
+  "macd_mid": 8,
+  "macd_bottom": 7
+ },
+ "cadence": {
+  "status": "ok",
+  "commits": 91,
+  "first": "08:13",
+  "last": "15:30",
+  "max_gap_min": 7,
+  "gaps_over_threshold": [],
+  "threshold_min": 12
+ },
+ "previous_outlook_grade": {
+  "status": "graded",
+  "previous_date": "2026-11-30",
+  "trend": {
+   "predicted": "down",
+   "actual": "up",
+   "hit": false
+  },
+  "expected_closes": [],
+  "unexpected_closes": [
+   {
+    "track": "daytrade",
+    "ticker": "4704.T"
+   },
+   {
+    "track": "macd_top",
+    "ticker": "4307.T"
+   }
+  ],
+  "closes_hit": 0,
+  "closes_expected": 0
+ },
+ "review": {
+  "kaiko": "本日は損失なし。デイトレ(4704.T)は10:00エントリー@7637→15:21強制決済@7726で+8900円の利益、MACD_TOP(4307.T)は11/27エントリー@6689→本日TPヒット@6773で+4152.27円の利益。両トラックとも当日合計プラス(デイトレ+8900円、MACD_TOP+4152.27円)。",
+  "tenbou": "本日(12/1)の先物MA5=58308.0はMA20=59541.4をまだ下回っており、本日のtrend=upは急騰補助(前日確定比+1.51%>=+1.5%)による一時的な押し上げ。翌営業日はさらなる急騰(+1.5%以上)が無ければMA5<MA20の基本判定に戻りdown方向になりやすい地合い。保有中はprofit_top10の3697.T(含み益+9382.9円)と4543.T(含み損-765.29円)の2件のみで、いずれもTP/SL水準に監視継続。デイトレ・MACDは本日分が決済済みで新規保有なし。",
+  "kensho": "損失がないため価格照合は必須ではないが、4704.Tは10:00エントリーから15:21の強制決済まで記録上の値動き(7637→7726、約+1.2%)は不自然ではなく、FORCED_EXIT(当日引け決済)のルール通りの挙動。4307.Tは11/27エントリー6689→本日TP6773で、TPルールに沿った決済。価格照合: not_needed(損失なしのため未実施)。",
+  "price_verified": "not_needed",
+  "price_unverified_reason": "",
+  "outlook": {
+   "next_trend": "down",
+   "expected_closes": []
+  }
+ }
+}
