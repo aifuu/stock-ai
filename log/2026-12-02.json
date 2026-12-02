@@ -1,0 +1,189 @@
+{
+ "schema": 1,
+ "date": "2026-12-02",
+ "generated_at": "2026-12-02T15:52:15+09:00",
+ "decision": {
+  "date": "2026-12-02",
+  "trend": "up",
+  "trend_reason": "急騰補助条件: 前日確定比+1.75% >= +1.5% (MA5=58950.0/MA20=59464.9)",
+  "trend_data_as_of": "2026-12-01",
+  "ma_short": 58950.0,
+  "ma_long": 59464.9,
+  "last_confirmed_close": 61040.0,
+  "last_confirmed_change_pct": 0.0175029171528589,
+  "policy_file": "strategy_policy_up.json",
+  "policy_hash": "cfe6da4cc960",
+  "entry_allowed": true,
+  "entry_block_reason": null,
+  "intraday_crash_brake": false,
+  "crash_brake_reason": null
+ },
+ "closed_today": [
+  {
+   "track": "top1",
+   "ticker": "4543.T",
+   "company": "テルモ",
+   "direction": "BUY",
+   "entry_date": "2026-12-01",
+   "entry_time": "09:40",
+   "entry_price": 2570.0,
+   "exit_date": "2026-12-02",
+   "exit_time": "11:00",
+   "exit_price": 2478.0077298360156,
+   "shares": 200.0,
+   "result": "SL",
+   "pnl": -18953.734883078832
+  },
+  {
+   "track": "daytrade",
+   "ticker": "4704.T",
+   "company": null,
+   "direction": "BUY",
+   "entry_date": "2026-12-02",
+   "entry_time": "10:00",
+   "entry_price": 7757.0,
+   "exit_date": "2026-12-02",
+   "exit_time": "15:20",
+   "exit_price": 7826.0,
+   "shares": 100.0,
+   "result": "FORCED_EXIT",
+   "pnl": 6900.0
+  }
+ ],
+ "pnl_by_track": {
+  "top1": -18953.73,
+  "daytrade": 6900.0
+ },
+ "losses": [
+  {
+   "track": "top1",
+   "ticker": "4543.T",
+   "company": "テルモ",
+   "direction": "BUY",
+   "entry_date": "2026-12-01",
+   "entry_time": "09:40",
+   "entry_price": 2570.0,
+   "exit_date": "2026-12-02",
+   "exit_time": "11:00",
+   "exit_price": 2478.0077298360156,
+   "shares": 200.0,
+   "result": "SL",
+   "pnl": -18953.734883078832
+  }
+ ],
+ "positions": [
+  {
+   "ticker": "3697.T",
+   "company": "SHIFT",
+   "direction": "BUY",
+   "entry_date": "2026-12-01",
+   "entry_time": "09:20",
+   "entry_price": 1112.0,
+   "shares": 500,
+   "tp": 1326.0343455249097,
+   "sl": 1058.4914136187726,
+   "hold_days": 3,
+   "current_price": 1128.0,
+   "unrealized_pnl": 7384.0,
+   "track": "top1"
+  },
+  {
+   "ticker": "3099.T",
+   "company": "三越伊勢丹ホールディングス",
+   "entry_date": "2026-11-30",
+   "entry_price": 1894.0,
+   "shares": 500,
+   "tp": 1974.2773013899578,
+   "sl": 1848.1272563485954,
+   "track": "macd_mid",
+   "direction": "LONG"
+  },
+  {
+   "ticker": "4307.T",
+   "company": "野村総合研究所",
+   "entry_date": "2026-12-01",
+   "entry_price": 6773.0,
+   "shares": 100,
+   "tp": 7545.0367137453,
+   "sl": 6331.836163574114,
+   "track": "macd_bottom",
+   "direction": "LONG"
+  }
+ ],
+ "capital": {
+  "top1": {
+   "capital": 1220575.0668400184,
+   "peak": 1380456.1837484099,
+   "dd_pct": 11.582
+  },
+  "macd_top": {
+   "capital": 1062840.53,
+   "peak": 1115745.4725000001,
+   "dd_pct": 4.742
+  },
+  "macd_mid": {
+   "capital": 1056052.4525000001,
+   "peak": 1056052.4525000001,
+   "dd_pct": 0.0
+  },
+  "macd_bottom": {
+   "capital": 980657.735,
+   "peak": 1042215.6075,
+   "dd_pct": 5.906
+  }
+ },
+ "history_counts": {
+  "top1": 23,
+  "daytrade": 45,
+  "macd_top": 21,
+  "macd_mid": 8,
+  "macd_bottom": 7
+ },
+ "cadence": {
+  "status": "ok",
+  "commits": 89,
+  "first": "08:12",
+  "last": "15:30",
+  "max_gap_min": 6,
+  "gaps_over_threshold": [],
+  "threshold_min": 12
+ },
+ "previous_outlook_grade": {
+  "status": "graded",
+  "previous_date": "2026-12-01",
+  "trend": {
+   "predicted": "down",
+   "actual": "up",
+   "hit": false
+  },
+  "expected_closes": [],
+  "unexpected_closes": [
+   {
+    "track": "daytrade",
+    "ticker": "4704.T"
+   },
+   {
+    "track": "top1",
+    "ticker": "4543.T"
+   }
+  ],
+  "closes_hit": 0,
+  "closes_expected": 0
+ },
+ "review": {
+  "kaiko": "TOP1: 4543.T テルモ(BUY)が建値2570.0円(12/1 09:40エントリー)→決済2478.0077円(12/2 11:00、SL)で-18,953.73円(-3.69%)の損失。daily_decision.jsonのtrendは\"up\"(急騰補助: 前日確定比+1.75%、futures MA5=58950.0/MA20=59464.9)で地合いは上げと判定されており、BUY方向自体は地合いと整合していたが、個別銘柄の4543.Tは地合いに逆行してSLに抵触し下落した。同日デイトレ(4704.T BUY)はFORCED_EXITで+6,900円の利益、MACD系3トラックは本日決済なし。本日の損失はTOP1の4543.Tのみ。",
+  "tenbou": "翌営業日(12/3)の判定見込み: futures MA5=58950.0はMA20=59464.9を下回る(構造的には下寄り)が、直近2営業日連続で前日確定比+1.5%超の急騰補助が発動し短期モメンタムは強く、確報データ未取得のため確度は低い=unknown扱い。保有中: TOP1 3697.T SHIFT(BUY, 建値1112円/現在1128円、含み+7384円、TP1326.03/SL1058.49)、MACD-mid 3099.T(建値1894円、TP1974.28/SL1848.13、保有期限=建てた翌営業日(12/1)から3営業日目の12/3予想で翌営業日に決済見込み)、MACD-bottom 4307.T(建値6773円、TP7545.04/SL6331.84、保有期限は12/4予想で翌営業日の決済ではない)。リスク: 現在ドローダウン11.58%(10-20%帯)でポジションサイズ50%縮小が発動中。当日損益は-1.53%で日次損失上限-1.5%にわずかに達した。",
+  "kensho": "建値2570.0円・決済2478.0077円がその日の実際の5分足/日足レンジ内かはyfinanceがプロキシで403ブロックされたため確認不能。約定方式はfill_method=\"decision_next_bar_open_top1_v1\"で記録されており、結果区分も\"SL\"として整合的に記録されているが、実勢レンジとの直接照合はできていない。",
+  "price_verified": "unverified",
+  "price_unverified_reason": "yfinanceがプロキシ経由でHTTP 403(CONNECT tunnel failed)によりブロックされ、^N225/NIY=F/4543.Tいずれも価格データを取得できなかった",
+  "outlook": {
+   "next_trend": "unknown",
+   "expected_closes": [
+    {
+     "track": "macd_mid",
+     "ticker": "3099.T"
+    }
+   ]
+  }
+ }
+}
