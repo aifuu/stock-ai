@@ -1,7 +1,7 @@
 {
-  "capital": 1239528.8017230972,
+  "capital": 1220575.0668400184,
   "peak": 1380456.1837484099,
-  "max_dd": 10.208754445407074,
+  "max_dd": 11.58175962342098,
   "positions": [
     {
       "ticker": "3697.T",
@@ -40,50 +40,8 @@
       "allocation": 1.0,
       "policy_updated_at": "2026-09-16T08:12:55",
       "hold_days": 3,
-      "current_price": 1104.0,
-      "unrealized_pnl": -4609.400000000001,
-      "fill_method": "decision_next_bar_open_top1_v1"
-    },
-    {
-      "ticker": "4543.T",
-      "company": "テルモ",
-      "price": 2570.0,
-      "up_probability": 30.310495757489285,
-      "down_probability": 24.150701515261108,
-      "flat_probability": 45.538802727249575,
-      "data_date": "2026-12-01",
-      "direction": "BUY",
-      "score": 70.20030739657012,
-      "tp": 2845.9768104919526,
-      "sl": 2478.0077298360156,
-      "buy_reason": "出来高0.1倍｜上昇トレンド｜25日線上｜75日線上｜MACD買い｜RSI53.8｜AI上昇30.3%/下落24.2%｜日経上昇",
-      "expected_value_pct": 2.3969239505033584,
-      "market_regime": "neutral",
-      "regime_preferred": false,
-      "regime_bonus": 0.0,
-      "profit_ev_pct": 2.3468,
-      "feedback_weight": 1.0,
-      "profit_priority": 53.8441,
-      "market_regime_raw": "neutral",
-      "direction_gate": "regime_neutral",
-      "selection_level": 1,
-      "selection_mode": "normal",
-      "top10_rank": 2,
-      "decision_time": "2026-12-01T09:35:54.990727",
-      "decision_date": "2026-12-01",
-      "fill_bar_time": "2026-12-01T09:40:00",
-      "decision_price": 2563.0,
-      "skipped_unaffordable": "4704.T,6532.T",
-      "entry_date": "2026-12-01",
-      "entry_time": "09:40",
-      "entry_price": 2570.0,
-      "shares": 200,
-      "invested_amount": 514000.0,
-      "allocation": 1.0,
-      "policy_updated_at": "2026-09-16T08:12:55",
-      "hold_days": 3,
-      "current_price": 2479.5,
-      "unrealized_pnl": -18655.445,
+      "current_price": 1110.0,
+      "unrealized_pnl": -1611.05,
       "fill_method": "decision_next_bar_open_top1_v1"
     }
   ],
@@ -97,6 +55,7 @@
     "7453.T": "2026-10-19T09:21:23.502446+09:00",
     "8801.T": "2026-10-29T09:00:41.624976+09:00",
     "7532.T": "2026-11-25T09:00:57.976372+09:00",
-    "4062.T": "2026-11-30T09:40:00.689310+09:00"
+    "4062.T": "2026-11-30T09:40:00.689310+09:00",
+    "4543.T": "2026-12-02T11:00:01.288899+09:00"
   }
 }
