@@ -2,7 +2,22 @@
   "capital": 1062840.53,
   "peak": 1115745.4725000001,
   "max_dd": 5.113820213149018,
-  "position": null,
-  "trades_total": 21,
+  "position": {
+    "ticker": "4503.T",
+    "company": "アステラス製薬",
+    "entry_date": "2026-12-03",
+    "entry_price": 2993.0,
+    "shares": 300,
+    "invested_amount": 897900.0,
+    "tp": 3012.059047950045,
+    "sl": 2982.1103530576333,
+    "atr": 86.63203613656978,
+    "score": 72.58734881021039,
+    "up_probability": 33.0513240302948,
+    "down_probability": 29.391345167441727,
+    "nikkei_macd_at_entry": -1249.2417290560334,
+    "nikkei_macd_percentile_at_entry": 7.936507936507936
+  },
+  "trades_total": 22,
   "last_exit_date": "2026-12-01"
 }

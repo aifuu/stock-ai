@@ -1,25 +1,10 @@
 {
-  "capital": 1056052.4525000001,
-  "peak": 1056052.4525000001,
+  "capital": 1071501.6775000002,
+  "peak": 1071501.6775000002,
   "max_dd": 2.2604052499999994,
-  "position": {
-    "ticker": "3099.T",
-    "company": "三越伊勢丹ホールディングス",
-    "entry_date": "2026-11-30",
-    "entry_price": 1894.0,
-    "shares": 500,
-    "invested_amount": 947000.0,
-    "tp": 1974.2773013899578,
-    "sl": 1848.1272563485954,
-    "atr": 64.22184111196628,
-    "score": 72.4292689315326,
-    "up_probability": 29.889726456738902,
-    "down_probability": 30.96414254910773,
-    "nikkei_macd_at_entry": -1676.9312223777597,
-    "nikkei_macd_percentile_at_entry": 2.7777777777777777
-  },
+  "position": null,
   "trades_total": 9,
-  "last_exit_date": "2026-11-27",
+  "last_exit_date": "2026-12-03",
   "voided_entries": [
     {
       "ticker": "2914.T",
