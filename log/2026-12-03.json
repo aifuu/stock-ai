@@ -1,0 +1,200 @@
+{
+ "schema": 1,
+ "date": "2026-12-03",
+ "generated_at": "2026-12-03T15:51:05+09:00",
+ "decision": {
+  "date": "2026-12-03",
+  "trend": "up",
+  "trend_reason": "MA5=59768.0 >= MA20=59347.7",
+  "trend_data_as_of": "2026-12-02",
+  "ma_short": 59768.0,
+  "ma_long": 59347.65,
+  "last_confirmed_close": 61345.0,
+  "last_confirmed_change_pct": 0.0025330936427521156,
+  "policy_file": "strategy_policy_up.json",
+  "policy_hash": "cfe6da4cc960",
+  "entry_allowed": true,
+  "entry_block_reason": null,
+  "intraday_crash_brake": false,
+  "crash_brake_reason": null
+ },
+ "closed_today": [
+  {
+   "track": "daytrade",
+   "ticker": "4704.T",
+   "company": null,
+   "direction": "BUY",
+   "entry_date": "2026-12-03",
+   "entry_time": "10:00",
+   "entry_price": 7779.0,
+   "exit_date": "2026-12-03",
+   "exit_time": "15:21",
+   "exit_price": 7998.0,
+   "shares": 100.0,
+   "result": "FORCED_EXIT",
+   "pnl": 21900.0
+  },
+  {
+   "track": "macd_top",
+   "ticker": "4503.T",
+   "company": "アステラス製薬",
+   "direction": "LONG",
+   "entry_date": "2026-12-03",
+   "entry_time": null,
+   "entry_price": 2993.0,
+   "exit_date": "2026-12-03",
+   "exit_time": null,
+   "exit_price": 3023.0,
+   "shares": 300.0,
+   "result": "TP",
+   "pnl": 8007.36
+  },
+  {
+   "track": "macd_mid",
+   "ticker": "3099.T",
+   "company": "三越伊勢丹ホールディングス",
+   "direction": "LONG",
+   "entry_date": "2026-11-30",
+   "entry_time": null,
+   "entry_price": 1894.0,
+   "exit_date": "2026-12-03",
+   "exit_time": null,
+   "exit_price": 1927.0,
+   "shares": 500.0,
+   "result": "HOLD_LIMIT",
+   "pnl": 15449.23
+  }
+ ],
+ "pnl_by_track": {
+  "daytrade": 21900.0,
+  "macd_top": 8007.36,
+  "macd_mid": 15449.23
+ },
+ "losses": [],
+ "positions": [
+  {
+   "ticker": "3697.T",
+   "company": "SHIFT",
+   "direction": "BUY",
+   "entry_date": "2026-12-01",
+   "entry_time": "09:20",
+   "entry_price": 1112.0,
+   "shares": 500,
+   "tp": 1326.0343455249097,
+   "sl": 1058.4914136187726,
+   "hold_days": 3,
+   "current_price": 1177.0,
+   "unrealized_pnl": 31870.525,
+   "track": "top1"
+  },
+  {
+   "ticker": "7201.T",
+   "company": "日産自動車",
+   "direction": "SHORT",
+   "entry_date": "2026-12-03",
+   "entry_time": "09:05",
+   "entry_price": 243.8000030517578,
+   "shares": 2500,
+   "tp": 201.11707147183995,
+   "sl": 254.47073594673725,
+   "hold_days": 3,
+   "current_price": 250.60000610351562,
+   "unrealized_pnl": -17679.807641983032,
+   "track": "top1"
+  },
+  {
+   "ticker": "4307.T",
+   "company": "野村総合研究所",
+   "entry_date": "2026-12-01",
+   "entry_price": 6773.0,
+   "shares": 100,
+   "tp": 7545.0367137453,
+   "sl": 6331.836163574114,
+   "track": "macd_bottom",
+   "direction": "LONG"
+  }
+ ],
+ "capital": {
+  "top1": {
+   "capital": 1220575.0668400184,
+   "peak": 1380456.1837484099,
+   "dd_pct": 11.582
+  },
+  "macd_top": {
+   "capital": 1070847.8900000001,
+   "peak": 1115745.4725000001,
+   "dd_pct": 4.024
+  },
+  "macd_mid": {
+   "capital": 1071501.6775000002,
+   "peak": 1071501.6775000002,
+   "dd_pct": 0.0
+  },
+  "macd_bottom": {
+   "capital": 980657.735,
+   "peak": 1042215.6075,
+   "dd_pct": 5.906
+  }
+ },
+ "history_counts": {
+  "top1": 23,
+  "daytrade": 46,
+  "macd_top": 22,
+  "macd_mid": 9,
+  "macd_bottom": 7
+ },
+ "cadence": {
+  "status": "ok",
+  "commits": 147,
+  "first": "03:32",
+  "last": "15:30",
+  "max_gap_min": 6,
+  "gaps_over_threshold": [],
+  "threshold_min": 12
+ },
+ "previous_outlook_grade": {
+  "status": "graded",
+  "previous_date": "2026-12-02",
+  "trend": {
+   "predicted": "unknown",
+   "actual": "up",
+   "hit": null
+  },
+  "expected_closes": [
+   {
+    "track": "macd_mid",
+    "ticker": "3099.T",
+    "closed": true,
+    "still_open": false
+   }
+  ],
+  "unexpected_closes": [
+   {
+    "track": "daytrade",
+    "ticker": "4704.T"
+   },
+   {
+    "track": "macd_top",
+    "ticker": "4503.T"
+   }
+  ],
+  "closes_hit": 1,
+  "closes_expected": 1
+ },
+ "review": {
+  "kaiko": "本日(2026-12-03)は損失なし。TOP1は3697.T(SHIFT、BUY)が保有継続で評価益+31,871円、7201.T(日産自動車、SHORT、本日新規)は評価損-17,680円。デイトレ4704.T(BUY)はFORCED_EXITで+21,900円、MACD_topの4503.TはTPで+8,007円、MACD_midは+15,449円で利益確定。先物(NIY=F相当)は前日確定比+0.25%でdaily_decision.jsonのtrendはup(MA5=59768>MA20=59348)。",
+  "tenbou": "翌営業日(12/4、金)は futures MA5(59768)>MA20(59348)で上昇トレンド継続見込み(up)だが、前日比+0.25%は急騰補助の+1.5%条件には届かない水準。保有中のTOP1 3697.T(SHIFT、BUY、TP1326.0/SL1058.5)はhold_days=3(策定: strategy_policy_up.json)のため、12/1エントリーから3営業日目となる12/4にHOLD_LIMIT決済が見込まれる。7201.T(日産自動車、SHORT、TP201.1/SL254.5)は本日12/3エントリーのため12/4は継続保有見込み(リスクはSLまでの距離+1.5%弱)。",
+  "kensho": "cadence状態はok(コミット147件、最大ギャップ6分、閾値12分超のギャップなし)で記録抜けの疑いはない。前日(12/2)展望の答え合わせでは予想した決済(macd_mid 3099.T)が的中(closed)。daytrade 4704.TとMACD_top 4503.Tは「想定外決済」と判定されているが、daytradeは毎営業日15:20に全ポジション強制決済する設計のため当然の決済、MACD_topはTP到達による正常決済であり、いずれもルール通りの動作でバグの疑いはない。本日はGitHub Actionsのai-stock-scanで1件cancelled(run 46939731977, 03:24 JST開始のsession_am/pm)があったが、cadenceは途切れておらず実取引記録への影響は確認されなかった。損失が無いため価格照合は不要。",
+  "price_verified": "not_needed",
+  "price_unverified_reason": "",
+  "outlook": {
+   "next_trend": "up",
+   "expected_closes": [
+    {
+     "track": "top1",
+     "ticker": "3697.T"
+    }
+   ]
+  }
+ }
+}
