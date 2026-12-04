@@ -182,10 +182,16 @@ def classify_close_series(close):
 
 
 def _confirmed_only(d, today):
-    """当日(JST)以降の足を落とし、前日までの確定足だけにする。"""
+    """当日(JST)以降の足と土日付の足を落とし、前営業日までの確定足だけにする。
+
+    ★修正(2026-12-04 バグ修正・オーナー承認): 月曜朝のNIY=Fには、始まったばかりの
+    月曜セッションが日曜付の足として混ざる(後日消える)。これを確定足に数えると前日比が
+    「日曜/金曜」(ほぼ0%)になり、金曜の急落・急騰補助条件が月曜に効かなかった。
+    """
     if d is None or d.empty:
         return d
-    return d[d.index.normalize() < pd.Timestamp(today)]
+    days = d.index.normalize()
+    return d[(days < pd.Timestamp(today)) & (days.dayofweek < 5)]
 
 
 def confirmed_trend(today, downloader=None):
