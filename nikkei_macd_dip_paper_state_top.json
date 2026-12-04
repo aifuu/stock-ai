@@ -2,7 +2,22 @@
   "capital": 1070847.8900000001,
   "peak": 1115745.4725000001,
   "max_dd": 5.113820213149018,
-  "position": null,
-  "trades_total": 22,
+  "position": {
+    "ticker": "3697.T",
+    "company": "SHIFT",
+    "entry_date": "2026-12-04",
+    "entry_price": 1261.0,
+    "shares": 800,
+    "invested_amount": 1008800.0,
+    "tp": 1274.6936032377405,
+    "sl": 1253.1759730591639,
+    "atr": 62.24365108063811,
+    "score": 77.18761562777641,
+    "up_probability": 35.05666038161518,
+    "down_probability": 34.49801401578071,
+    "nikkei_macd_at_entry": -1048.4204544304375,
+    "nikkei_macd_percentile_at_entry": 9.523809523809524
+  },
+  "trades_total": 23,
   "last_exit_date": "2026-12-03"
 }
