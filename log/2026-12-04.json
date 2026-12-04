@@ -1,0 +1,239 @@
+{
+ "schema": 1,
+ "date": "2026-12-04",
+ "generated_at": "2026-12-04T15:51:37+09:00",
+ "decision": {
+  "date": "2026-12-04",
+  "trend": "up",
+  "trend_reason": "MA5=60612.0 >= MA20=59273.2",
+  "trend_data_as_of": "2026-12-03",
+  "ma_short": 60612.0,
+  "ma_long": 59273.15,
+  "last_confirmed_close": 61760.0,
+  "last_confirmed_change_pct": 0.009975470155355604,
+  "policy_file": "strategy_policy_up.json",
+  "policy_hash": "cfe6da4cc960",
+  "entry_allowed": true,
+  "entry_block_reason": null,
+  "intraday_crash_brake": true,
+  "crash_brake_reason": "場中 60270.0 / 前日確定 61760.0 = -2.41% <= -1.5%"
+ },
+ "closed_today": [
+  {
+   "track": "daytrade",
+   "ticker": "3697.T",
+   "company": null,
+   "direction": "BUY",
+   "entry_date": "2026-12-04",
+   "entry_time": "10:00",
+   "entry_price": 1282.5,
+   "exit_date": "2026-12-04",
+   "exit_time": "10:40",
+   "exit_price": 1255.2071424211774,
+   "shares": 700.0,
+   "result": "SL",
+   "pnl": -19105.000305175803
+  },
+  {
+   "track": "daytrade",
+   "ticker": "4307.T",
+   "company": null,
+   "direction": "BUY",
+   "entry_date": "2026-12-04",
+   "entry_time": "11:10",
+   "entry_price": 7034.0,
+   "exit_date": "2026-12-04",
+   "exit_time": "13:00",
+   "exit_price": 7240.571428571428,
+   "shares": 100.0,
+   "result": "TP",
+   "pnl": 20657.142857142844
+  },
+  {
+   "track": "macd_top",
+   "ticker": "3697.T",
+   "company": "SHIFT",
+   "direction": "LONG",
+   "entry_date": "2026-12-04",
+   "entry_time": null,
+   "entry_price": 1261.0,
+   "exit_date": "2026-12-04",
+   "exit_time": null,
+   "exit_price": 1290.5,
+   "shares": 800.0,
+   "result": "TP",
+   "pnl": 22477.34
+  },
+  {
+   "track": "macd_bottom",
+   "ticker": "4307.T",
+   "company": "野村総合研究所",
+   "direction": "LONG",
+   "entry_date": "2026-12-01",
+   "entry_time": null,
+   "entry_price": 6773.0,
+   "exit_date": "2026-12-04",
+   "exit_time": null,
+   "exit_price": 7205.0,
+   "shares": 100.0,
+   "result": "HOLD_LIMIT",
+   "pnl": 42431.21
+  }
+ ],
+ "pnl_by_track": {
+  "daytrade": 1552.14,
+  "macd_top": 22477.34,
+  "macd_bottom": 42431.21
+ },
+ "losses": [
+  {
+   "track": "daytrade",
+   "ticker": "3697.T",
+   "company": null,
+   "direction": "BUY",
+   "entry_date": "2026-12-04",
+   "entry_time": "10:00",
+   "entry_price": 1282.5,
+   "exit_date": "2026-12-04",
+   "exit_time": "10:40",
+   "exit_price": 1255.2071424211774,
+   "shares": 700.0,
+   "result": "SL",
+   "pnl": -19105.000305175803
+  }
+ ],
+ "positions": [
+  {
+   "ticker": "3697.T",
+   "company": "SHIFT",
+   "direction": "BUY",
+   "entry_date": "2026-12-01",
+   "entry_time": "09:20",
+   "entry_price": 1112.0,
+   "shares": 500,
+   "tp": 1326.0343455249097,
+   "sl": 1058.4914136187726,
+   "hold_days": 3,
+   "current_price": 1272.0,
+   "unrealized_pnl": 79344.4,
+   "track": "top1"
+  },
+  {
+   "ticker": "7201.T",
+   "company": "日産自動車",
+   "direction": "SHORT",
+   "entry_date": "2026-12-03",
+   "entry_time": "09:05",
+   "entry_price": 243.8000030517578,
+   "shares": 2500,
+   "tp": 201.11707147183995,
+   "sl": 254.47073594673725,
+   "hold_days": 3,
+   "current_price": 240.60000610351562,
+   "unrealized_pnl": 7333.942358016968,
+   "track": "top1"
+  },
+  {
+   "ticker": "3697.T",
+   "company": "SHIFT",
+   "entry_date": "2026-12-04",
+   "entry_price": 1261.0,
+   "shares": 800,
+   "tp": 1338.8045638507976,
+   "sl": 1216.5402492281157,
+   "track": "macd_mid",
+   "direction": "LONG"
+  }
+ ],
+ "capital": {
+  "top1": {
+   "capital": 1220575.0668400184,
+   "peak": 1380456.1837484099,
+   "dd_pct": 11.582
+  },
+  "macd_top": {
+   "capital": 1093325.2300000002,
+   "peak": 1115745.4725000001,
+   "dd_pct": 2.009
+  },
+  "macd_mid": {
+   "capital": 1071501.6775000002,
+   "peak": 1071501.6775000002,
+   "dd_pct": 0.0
+  },
+  "macd_bottom": {
+   "capital": 1023088.945,
+   "peak": 1042215.6075,
+   "dd_pct": 1.835
+  }
+ },
+ "history_counts": {
+  "top1": 23,
+  "daytrade": 48,
+  "macd_top": 23,
+  "macd_mid": 9,
+  "macd_bottom": 8
+ },
+ "cadence": {
+  "status": "ok",
+  "commits": 101,
+  "first": "07:17",
+  "last": "15:21",
+  "max_gap_min": 9,
+  "gaps_over_threshold": [],
+  "threshold_min": 12
+ },
+ "previous_outlook_grade": {
+  "status": "graded",
+  "previous_date": "2026-12-03",
+  "trend": {
+   "predicted": "up",
+   "actual": "up",
+   "hit": true
+  },
+  "expected_closes": [
+   {
+    "track": "top1",
+    "ticker": "3697.T",
+    "closed": false,
+    "still_open": true
+   }
+  ],
+  "unexpected_closes": [
+   {
+    "track": "daytrade",
+    "ticker": "3697.T"
+   },
+   {
+    "track": "daytrade",
+    "ticker": "4307.T"
+   },
+   {
+    "track": "macd_bottom",
+    "ticker": "4307.T"
+   },
+   {
+    "track": "macd_top",
+    "ticker": "3697.T"
+   }
+  ],
+  "closes_hit": 0,
+  "closes_expected": 1
+ },
+ "review": {
+  "kaiko": "デイトレ(daytrade_tp5000_sl8000)で3697.T(SHIFT)をBUY、建値1282.5円(10:00)→決済1255.21円(10:40、SL)、損益-19,105円。朝の地合い判定は先物MA5=60612/MA20=59273(前日確定比+1.00%)で「上げ」、順張りBUYの選択自体は地合いと一致していた。本日は13:10に先物が前日確定比-2.41%まで急落し場中急落補助(crash brake)が発動したが、このデイトレSLは10:40時点、急落発動(13:10)より前の個別銘柄の逆行によるもので、地合い急変とは別の通常のSL損切りと見られる。同日、daytrade 4307.T(BUY)はTP、macd_top 3697.T(TP)、macd_bottom 4307.T(HOLD_LIMIT)はいずれも損失なしで決済。本日の損失はdaytrade 3697.Tの1件のみ。",
+  "tenbou": "先物は本日13:10に前日確定比-2.41%まで急落(crash brake発動)したため、本日終値がその水準に近いまま確定すると翌営業日(12/5)のMA5は下方シフトする。ただし現在のMA5(60612)とMA20(59273)の差(約3.8%)は大きく、1日分の急落を織り込んでもMA5がMA20を下回る可能性は低いと見込まれ、翌営業日の地合い判定は「上げ」継続の可能性が高いが、急落補助/急騰補助のいずれが入るかはデータ未確定(unknown寄りのup)。保有中: TOP10(TOP1)の3697.T(BUY, unrealized+79,344円、2026-12-01エントリー・hold_days=3)は本日が保有上限日で、ロールバック方式のため翌営業日(12/5)の朝実行時に本日終値でHOLD_LIMIT決済される見込み。7201.T(SHORT, unrealized+7,334円、2026-12-03エントリー)は保有上限未到達で継続。",
+  "kensho": "価格照合: 未検証(yfinanceがプロキシ経由で403ブロックされ、当日5分足・日足を取得できなかった)。内部整合性のみ確認: daytrade 3697.Tの決済値1255.2071424211774はSL値そのものと一致しており、ギャップではなくSL値そのものでの約定として記録されている点は約定ロジック(ギャップ時のみ始値決済、それ以外はSL/TP値で約定)と整合的。pnl=-19,105円もentry/exit価格・shares(700)・fee_rateから算出される値と整合。ルール違反やバグの明確な兆候は見当たらないが、実売買価格との照合は上記の理由で未実施。",
+  "price_verified": "unverified",
+  "price_unverified_reason": "yfinance経由の価格取得がプロキシで403ブロックされたため、当日の実際の5分足/日足で建値・決済値を照合できなかった。",
+  "outlook": {
+   "next_trend": "up",
+   "expected_closes": [
+    {
+     "track": "top1",
+     "ticker": "3697.T"
+    }
+   ]
+  }
+ }
+}
