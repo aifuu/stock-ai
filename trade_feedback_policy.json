@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generated_at": "2026-12-04",
+  "generated_at": "2026-12-07",
   "source": "profit_top10_paper_history.csv",
   "leakage_guard": "excluded last 90 days",
   "lookback_days": 180,
   "min_group_trades": 12,
-  "sample_trades": 0,
+  "sample_trades": 3,
   "direction_weights": {
     "BUY": 1.0,
     "SHORT": 1.0
