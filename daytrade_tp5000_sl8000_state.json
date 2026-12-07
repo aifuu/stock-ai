@@ -1,50 +1,5 @@
 {
-  "positions": [
-    {
-      "ticker": "6701.T",
-      "direction": "SHORT",
-      "entry_date": "2026-12-07",
-      "entry_time": "10:00",
-      "entry_datetime": "2026-12-07T10:00:00",
-      "entry_price": 5390.0,
-      "shares": 100,
-      "invested_amount": 539000.0,
-      "tp": 5234.428571428572,
-      "sl": 5467.785714285715,
-      "tp_pct": -2.886297376093292,
-      "sl_pct": 1.4431486880466546,
-      "score": 41.5897027377508,
-      "up_probability": 34.87751620388336,
-      "down_probability": 35.48970692892901,
-      "market_regime": "neutral",
-      "top10_rank": 1,
-      "top10_source": "live_tick_cache",
-      "skipped": "",
-      "policy_file": "strategy_policy.json",
-      "policy_source": "daily_decision:2026-12-04",
-      "policy_hash": "cf106bdc4c56",
-      "model_id": "4d1e54051a84e848",
-      "model_version": "2026-11-11",
-      "price_bar_time": "2026-12-07T10:00:00",
-      "data_delay_minutes": 16.193622366666666,
-      "decision_time": "2026-12-07T09:56:08.020508",
-      "fill_bar_time": "2026-12-07T10:00:00",
-      "fill_method": "decision_next_bar_open_v2",
-      "atr_pct": 2.8862973760932946,
-      "vwap_deviation_pct": 2.767339224249389,
-      "mfe_yen": 8600.0,
-      "mae_yen": -900.0,
-      "current_price": 5316.0,
-      "entry_window_start": "09:55",
-      "market_regime_raw": "neutral",
-      "direction_gate": "short_only_down_day",
-      "fee_rate": 0.0,
-      "exit_rule": "atr_tp1.0_sl0.5",
-      "atr": 155.57142857142858,
-      "atr_tp_mult": 1.0,
-      "atr_sl_mult": 0.5
-    }
-  ],
+  "positions": [],
   "pending": null,
   "trade_date": "2026-12-07",
   "trades_today": 1,
@@ -76,8 +31,9 @@
     "7532.T": "2026-11-19T15:21:03.440595+09:00",
     "9532.T": "2026-11-25T15:20:50.369254+09:00",
     "5101.T": "2026-11-27T15:21:13.709031+09:00",
-    "3697.T": "2026-12-04T11:01:03.380189+09:00"
+    "3697.T": "2026-12-04T11:01:03.380189+09:00",
+    "6701.T": "2026-12-07T15:21:09.365053+09:00"
   },
   "live_cache_miss_notice_date": null,
-  "daily_summary_sent_date": "2026-12-04"
+  "daily_summary_sent_date": "2026-12-07"
 }
