@@ -1,0 +1,165 @@
+{
+ "schema": 1,
+ "date": "2026-12-07",
+ "generated_at": "2026-12-07T15:52:03+09:00",
+ "decision": {
+  "date": "2026-12-07",
+  "trend": "down",
+  "trend_reason": "急落補助条件: 前日確定比-2.65% <= -1.5%",
+  "trend_data_as_of": "2026-12-04",
+  "ma_short": 60853.0,
+  "ma_long": 59423.65,
+  "last_confirmed_close": 60150.0,
+  "last_confirmed_change_pct": -0.026462733673221606,
+  "policy_file": "strategy_policy.json",
+  "policy_hash": "cf106bdc4c56",
+  "entry_allowed": true,
+  "entry_block_reason": null,
+  "intraday_crash_brake": false,
+  "crash_brake_reason": null
+ },
+ "closed_today": [
+  {
+   "track": "top1",
+   "ticker": "3697.T",
+   "company": "SHIFT",
+   "direction": "BUY",
+   "entry_date": "2026-12-01",
+   "entry_time": "09:20",
+   "entry_price": 1112.0,
+   "exit_date": "2026-12-04",
+   "exit_time": "15:30",
+   "exit_price": 1272.0,
+   "shares": 500.0,
+   "result": "HOLD_LIMIT",
+   "pnl": 79344.4
+  },
+  {
+   "track": "daytrade",
+   "ticker": "6701.T",
+   "company": null,
+   "direction": "SHORT",
+   "entry_date": "2026-12-07",
+   "entry_time": "10:00",
+   "entry_price": 5390.0,
+   "exit_date": "2026-12-07",
+   "exit_time": "15:21",
+   "exit_price": 5311.0,
+   "shares": 100.0,
+   "result": "FORCED_EXIT",
+   "pnl": 7900.0
+  }
+ ],
+ "pnl_by_track": {
+  "top1": 79344.4,
+  "daytrade": 7900.0
+ },
+ "losses": [],
+ "positions": [
+  {
+   "ticker": "7201.T",
+   "company": "日産自動車",
+   "direction": "SHORT",
+   "entry_date": "2026-12-03",
+   "entry_time": "09:05",
+   "entry_price": 243.8000030517578,
+   "shares": 2500,
+   "tp": 201.11707147183995,
+   "sl": 254.47073594673725,
+   "hold_days": 3,
+   "current_price": 234.6999969482422,
+   "unrealized_pnl": 22092.077758789062,
+   "track": "top1"
+  },
+  {
+   "ticker": "3697.T",
+   "company": "SHIFT",
+   "entry_date": "2026-12-04",
+   "entry_price": 1261.0,
+   "shares": 800,
+   "tp": 1338.8045638507976,
+   "sl": 1216.5402492281157,
+   "track": "macd_mid",
+   "direction": "LONG"
+  }
+ ],
+ "capital": {
+  "top1": {
+   "capital": 1299919.4668400183,
+   "peak": 1380456.1837484099,
+   "dd_pct": 5.834
+  },
+  "macd_top": {
+   "capital": 1093325.2300000002,
+   "peak": 1115745.4725000001,
+   "dd_pct": 2.009
+  },
+  "macd_mid": {
+   "capital": 1071501.6775000002,
+   "peak": 1071501.6775000002,
+   "dd_pct": 0.0
+  },
+  "macd_bottom": {
+   "capital": 1023088.945,
+   "peak": 1042215.6075,
+   "dd_pct": 1.835
+  }
+ },
+ "history_counts": {
+  "top1": 24,
+  "daytrade": 49,
+  "macd_top": 23,
+  "macd_mid": 9,
+  "macd_bottom": 8
+ },
+ "cadence": {
+  "status": "ok",
+  "commits": 89,
+  "first": "08:13",
+  "last": "15:30",
+  "max_gap_min": 6,
+  "gaps_over_threshold": [],
+  "threshold_min": 12
+ },
+ "previous_outlook_grade": {
+  "status": "graded",
+  "previous_date": "2026-12-04",
+  "trend": {
+   "predicted": "up",
+   "actual": "down",
+   "hit": false
+  },
+  "expected_closes": [
+   {
+    "track": "top1",
+    "ticker": "3697.T",
+    "closed": true,
+    "still_open": false
+   }
+  ],
+  "unexpected_closes": [
+   {
+    "track": "daytrade",
+    "ticker": "6701.T"
+   }
+  ],
+  "closes_hit": 1,
+  "closes_expected": 1
+ },
+ "review": {
+  "kaiko": "本日は損失なし。TOP1は3697.T(SHIFT, BUY)がHOLD_LIMITで12/4付の期限分を12/7に確定決済、損益+79,344円。デイトレは6701.T(SHORT)を本日新規に建て15:21にFORCED_EXITで決済、損益+7,900円。前日(12/4)展望は日経/先物上昇を予測したが、本日の判定は前日確定比-2.65%の急落補助条件により「down」へ反転し、トレンド判定は外れた。",
+  "tenbou": "翌営業日(12/8)の判定は、現時点の先物MA5=60853.0 > MA20=59423.65で構造的には上向きバイアスだが、直近の確定比-2.65%の急落補助が働いた直後のため、翌日の確定終値次第で再度の急落補助(down)か通常のMA判定(up)かが分かれる。保有中のTOP1 7201.T(日産, SHORT, entry 243.8, 現在234.7, unrealized+22,092円, hold_days=3)はHOLD_LIMIT接近のため翌営業日に決済される可能性が高い。デイトレ・MACD(top/mid/bottom)は保有ポジションなし。",
+  "kensho": "本日は損失がないため価格照合は不要(not_needed)。3697.TのHOLD_LIMIT決済・6701.Tのデイトレ決済ともに記録の構造(entry/exit日時・価格・pnl・exit理由)は正常で、JSON/CSVの必須キー・構造も壊れていない。",
+  "price_verified": "not_needed",
+  "price_unverified_reason": "",
+  "outlook": {
+   "next_trend": "unknown",
+   "expected_closes": [
+    {
+     "track": "top1",
+     "ticker": "7201.T"
+    }
+   ]
+  }
+ }
+}
