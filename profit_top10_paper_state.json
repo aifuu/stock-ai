@@ -41,8 +41,8 @@
       "allocation": 1.0,
       "policy_updated_at": "2026-09-16T08:12:55",
       "hold_days": 3,
-      "current_price": 231.10000610351562,
-      "unrealized_pnl": 31097.004858016968,
+      "current_price": 232.10000610351562,
+      "unrealized_pnl": 28595.629858016968,
       "fill_method": "decision_next_bar_open_top1_v1"
     }
   ],
