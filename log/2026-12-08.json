@@ -1,0 +1,199 @@
+{
+ "schema": 1,
+ "date": "2026-12-08",
+ "generated_at": "2026-12-08T15:51:10+09:00",
+ "decision": {
+  "date": "2026-12-08",
+  "trend": "down",
+  "trend_reason": "急落補助条件: 前日確定比-1.89% <= -1.5%",
+  "trend_data_as_of": "2026-12-07",
+  "ma_short": 60658.0,
+  "ma_long": 59467.15,
+  "last_confirmed_close": 59015.0,
+  "last_confirmed_change_pct": -0.018869492934330823,
+  "policy_file": "strategy_policy.json",
+  "policy_hash": "cf106bdc4c56",
+  "entry_allowed": true,
+  "entry_block_reason": null,
+  "intraday_crash_brake": false,
+  "crash_brake_reason": null
+ },
+ "closed_today": [
+  {
+   "track": "daytrade",
+   "ticker": "9984.T",
+   "company": null,
+   "direction": "SHORT",
+   "entry_date": "2026-12-08",
+   "entry_time": "10:00",
+   "entry_price": 3041.0,
+   "exit_date": "2026-12-08",
+   "exit_time": "12:30",
+   "exit_price": 3211.9464285714284,
+   "shares": 300.0,
+   "result": "SL",
+   "pnl": -51283.928571428536
+  },
+  {
+   "track": "daytrade",
+   "ticker": "5803.T",
+   "company": null,
+   "direction": "SHORT",
+   "entry_date": "2026-12-08",
+   "entry_time": "13:00",
+   "entry_price": 2390.5,
+   "exit_date": "2026-12-08",
+   "exit_time": "15:20",
+   "exit_price": 2419.0,
+   "shares": 400.0,
+   "result": "FORCED_EXIT",
+   "pnl": -11400.0
+  }
+ ],
+ "pnl_by_track": {
+  "daytrade": -62683.93
+ },
+ "losses": [
+  {
+   "track": "daytrade",
+   "ticker": "9984.T",
+   "company": null,
+   "direction": "SHORT",
+   "entry_date": "2026-12-08",
+   "entry_time": "10:00",
+   "entry_price": 3041.0,
+   "exit_date": "2026-12-08",
+   "exit_time": "12:30",
+   "exit_price": 3211.9464285714284,
+   "shares": 300.0,
+   "result": "SL",
+   "pnl": -51283.928571428536
+  },
+  {
+   "track": "daytrade",
+   "ticker": "5803.T",
+   "company": null,
+   "direction": "SHORT",
+   "entry_date": "2026-12-08",
+   "entry_time": "13:00",
+   "entry_price": 2390.5,
+   "exit_date": "2026-12-08",
+   "exit_time": "15:20",
+   "exit_price": 2419.0,
+   "shares": 400.0,
+   "result": "FORCED_EXIT",
+   "pnl": -11400.0
+  }
+ ],
+ "positions": [
+  {
+   "ticker": "7201.T",
+   "company": "日産自動車",
+   "direction": "SHORT",
+   "entry_date": "2026-12-03",
+   "entry_time": "09:05",
+   "entry_price": 243.8000030517578,
+   "shares": 2500,
+   "tp": 201.11707147183995,
+   "sl": 254.47073594673725,
+   "hold_days": 3,
+   "current_price": 232.39999389648438,
+   "unrealized_pnl": 27845.24789237976,
+   "track": "top1"
+  },
+  {
+   "ticker": "3697.T",
+   "company": "SHIFT",
+   "entry_date": "2026-12-04",
+   "entry_price": 1261.0,
+   "shares": 800,
+   "tp": 1338.8045638507976,
+   "sl": 1216.5402492281157,
+   "track": "macd_mid",
+   "direction": "LONG"
+  }
+ ],
+ "capital": {
+  "top1": {
+   "capital": 1299919.4668400183,
+   "peak": 1380456.1837484099,
+   "dd_pct": 5.834
+  },
+  "macd_top": {
+   "capital": 1093325.2300000002,
+   "peak": 1115745.4725000001,
+   "dd_pct": 2.009
+  },
+  "macd_mid": {
+   "capital": 1071501.6775000002,
+   "peak": 1071501.6775000002,
+   "dd_pct": 0.0
+  },
+  "macd_bottom": {
+   "capital": 1023088.945,
+   "peak": 1042215.6075,
+   "dd_pct": 1.835
+  }
+ },
+ "history_counts": {
+  "top1": 24,
+  "daytrade": 51,
+  "macd_top": 23,
+  "macd_mid": 9,
+  "macd_bottom": 8
+ },
+ "cadence": {
+  "status": "ok",
+  "commits": 89,
+  "first": "08:12",
+  "last": "15:30",
+  "max_gap_min": 6,
+  "gaps_over_threshold": [],
+  "threshold_min": 12
+ },
+ "previous_outlook_grade": {
+  "status": "graded",
+  "previous_date": "2026-12-07",
+  "trend": {
+   "predicted": "unknown",
+   "actual": "down",
+   "hit": null
+  },
+  "expected_closes": [
+   {
+    "track": "top1",
+    "ticker": "7201.T",
+    "closed": false,
+    "still_open": true
+   }
+  ],
+  "unexpected_closes": [
+   {
+    "track": "daytrade",
+    "ticker": "5803.T"
+   },
+   {
+    "track": "daytrade",
+    "ticker": "9984.T"
+   }
+  ],
+  "closes_hit": 0,
+  "closes_expected": 1
+ },
+ "review": {
+  "kaiko": "本日デイトレtrackで2件の損切りが発生し合計-62,684円。(1)9984.T(ソフトバンクグループ)をSHORTで10:00に3041円エントリー、12:30にSL発動・3211.95円で決済、-51,284円(-5.6%逆行)。(2)5803.T(フジクラ)を13:00に2390.5円でSHORTエントリー、15:20に大引け強制決済・2419.0円、-11,400円(+1.2%逆行)。daily_decision.jsonのtrendは\"down\"(先物NIY=Fの前日確定比-1.89%による急落補助ルール発動、direction_gate=short_only_down_day)で、システムは下落日と判断しSHORT限定運用だったが、両銘柄とも実際は逆行して上昇し損失となった。地合い判断(先物由来のdown)と個別銘柄の値動き(上昇)が一致しなかった。日経平均・先物当日終値の外部照合は本チェックでは未取得(検証欄参照)。",
+  "tenbou": "翌営業日(12/9)の先物MA5/MA20・前日比の最新値をこの場で直接取得できず(yfinanceブロック)、daily_decision.jsonも12/8分までしか無いため、next_trend=unknown。保有中ポジションはTOP1の7201.T(日産自動車、SHORT、建値243.8円、TP201.12/SL254.47、unrealized_pnl+27,845円)で、保有営業日数が12/8時点で上限3営業日(12/4,12/7,12/8)に到達しており、次回実行時にHOLD_LIMITで12/8終値基準の決済が記録される見込み(exit_dateは過去日=12/8で記録される仕様のため、まだ履歴に出ていなくても異常ではない)。",
+  "kensho": "損益計算は内部的に整合: 9984.Tは(3211.9464-3041)*300=51,283.93円、5803.Tは(2419.0-2390.5)*400=11,400円でいずれも記録pnlと一致。約定方式(decision_next_bar_open_v2、次バー始値ルール)やSL/FORCED_EXITの判定もhistory CSVのresultカラム・entry/exit時刻と整合しておりロジック上の矛盾は見当たらない。ただし実際の市場価格(5分足・日足レンジ、公式始値含む)との照合はyfinance経由のアクセスがプロキシ経由で403ブロックされ実施できなかった。価格照合: 未検証(yfinance接続がプロキシで403エラーのため)。",
+  "price_verified": "unverified",
+  "price_unverified_reason": "yfinance経由のNikkei/futures/個別銘柄データ取得がプロキシ経由で403(CONNECT tunnel failed)となり、実際の市場価格レンジとの照合ができなかった。",
+  "outlook": {
+   "next_trend": "unknown",
+   "expected_closes": [
+    {
+     "track": "top1",
+     "ticker": "7201.T"
+    }
+   ]
+  }
+ }
+}
