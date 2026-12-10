@@ -1,0 +1,149 @@
+{
+ "schema": 1,
+ "date": "2026-12-10",
+ "generated_at": "2026-12-10T15:50:44+09:00",
+ "decision": {
+  "date": "2026-12-10",
+  "trend": "up",
+  "trend_reason": "MA5=60178.0 >= MA20=59421.7",
+  "trend_data_as_of": "2026-12-09",
+  "ma_short": 60178.0,
+  "ma_long": 59421.65,
+  "last_confirmed_close": 60270.0,
+  "last_confirmed_change_pct": 0.010902381751090262,
+  "policy_file": "strategy_policy_up.json",
+  "policy_hash": "cfe6da4cc960",
+  "entry_allowed": true,
+  "entry_block_reason": null,
+  "intraday_crash_brake": false,
+  "crash_brake_reason": null
+ },
+ "closed_today": [
+  {
+   "track": "top1",
+   "ticker": "4755.T",
+   "company": "楽天",
+   "direction": "SHORT",
+   "entry_date": "2026-12-09",
+   "entry_time": "09:05",
+   "entry_price": 531.0999755859375,
+   "exit_date": "2026-12-10",
+   "exit_time": "10:35",
+   "exit_price": 554.1415260224102,
+   "shares": 2500.0,
+   "result": "SL",
+   "pnl": -59096.08315589317
+  },
+  {
+   "track": "daytrade",
+   "ticker": "4704.T",
+   "company": null,
+   "direction": "BUY",
+   "entry_date": "2026-12-10",
+   "entry_time": "10:00",
+   "entry_price": 8289.0,
+   "exit_date": "2026-12-10",
+   "exit_time": "15:21",
+   "exit_price": 8320.0,
+   "shares": 100.0,
+   "result": "FORCED_EXIT",
+   "pnl": 3100.0
+  }
+ ],
+ "pnl_by_track": {
+  "top1": -59096.08,
+  "daytrade": 3100.0
+ },
+ "losses": [
+  {
+   "track": "top1",
+   "ticker": "4755.T",
+   "company": "楽天",
+   "direction": "SHORT",
+   "entry_date": "2026-12-09",
+   "entry_time": "09:05",
+   "entry_price": 531.0999755859375,
+   "exit_date": "2026-12-10",
+   "exit_time": "10:35",
+   "exit_price": 554.1415260224102,
+   "shares": 2500.0,
+   "result": "SL",
+   "pnl": -59096.08315589317
+  }
+ ],
+ "positions": [],
+ "capital": {
+  "top1": {
+   "capital": 1270169.4336757327,
+   "peak": 1380456.1837484099,
+   "dd_pct": 7.989
+  },
+  "macd_top": {
+   "capital": 1093325.2300000002,
+   "peak": 1115745.4725000001,
+   "dd_pct": 2.009
+  },
+  "macd_mid": {
+   "capital": 1034012.0175000002,
+   "peak": 1071501.6775000002,
+   "dd_pct": 3.499
+  },
+  "macd_bottom": {
+   "capital": 1023088.945,
+   "peak": 1042215.6075,
+   "dd_pct": 1.835
+  }
+ },
+ "history_counts": {
+  "top1": 26,
+  "daytrade": 54,
+  "macd_top": 23,
+  "macd_mid": 10,
+  "macd_bottom": 8
+ },
+ "cadence": {
+  "status": "ok",
+  "commits": 89,
+  "first": "08:13",
+  "last": "15:30",
+  "max_gap_min": 6,
+  "gaps_over_threshold": [],
+  "threshold_min": 12
+ },
+ "previous_outlook_grade": {
+  "status": "graded",
+  "previous_date": "2026-12-09",
+  "trend": {
+   "predicted": "up",
+   "actual": "up",
+   "hit": true
+  },
+  "expected_closes": [
+   {
+    "track": "top1",
+    "ticker": "4755.T",
+    "closed": true,
+    "still_open": false
+   }
+  ],
+  "unexpected_closes": [
+   {
+    "track": "daytrade",
+    "ticker": "4704.T"
+   }
+  ],
+  "closes_hit": 1,
+  "closes_expected": 1
+ },
+ "review": {
+  "kaiko": "TOP1で楽天(4755.T)を2026-12-09 09:05に531.10円でSHORTエントリー(根拠: 出来高1.0倍・下落トレンド・25日線下・75日線下・MACD弱い・RSI36.3・AI上昇29.2%/下落32.4%・日経下落)。しかし翌12-10 10:35に554.1415円でSL決済となり-59,096円の損失(TOP1資産比-4.45%)。先物トレンドは12-09判定がMA5=60334.0>=MA20=59398.7(前日比+0.77%、up)、12-10判定もMA5=60178.0>=MA20=59421.65(前日比+1.09%、up)で大局は上昇継続。個別銘柄の弱気シグナルでSHORTを取ったがAIの上下確率差はわずか3.15ptと薄く、地合い(先物上昇継続)と売買方向(SHORT)がやや逆目だったことがそのままリスクとして現れた。",
+  "tenbou": "TOP1/daytrade/MACD(top/mid/bottom)の全トラックで本日終了時点の保有ポジションは0件のため、翌営業日(12-11)の決済見込み(expected_closes)は無し。daily_decision.json時点の先物MA5(60178.0)はMA20(59421.65)を+1.27%上回り、直近2営業日は前日比+0.77%→+1.09%と連続プラス。この流れが続けば12-11も上昇トレンド(up)判定継続の可能性が高いが、12-10終値時点の最新先物データは未取得(yfinanceブロック)のため確定的な予測はできない。保有ポジションが無いため目下のSL/TPリスクも無し。",
+  "kensho": "エントリー: fill_method=decision_next_bar_open_top1_v1、判断時刻09:01:14→次の5分足(09:05)始値531.0999755859375円で約定。decision_price 530.0999755859375円との差は約1円で次バー始値約定ルールと整合。決済: exit_price=554.1415260224102はSL値そのものと完全一致しており、ギャップ(始値)決済ではなく通常のバー内タッチ(SHORTはhigh>=SLでSL発火)ロジックどおりの動き。capital整合性もhistory行のtotal_assets(1,270,169.4336757327)とprofit_top10_paper_state.jsonのcapitalが一致し、JSON構造・必須キーの破損も無い。価格照合: 未検証(yfinance経由でのquery2.finance.yahoo.com等へのHTTPS接続がこのセッションのネットワークポリシーで403ブロックされ、当日5分足・日足の実データとの照合ができなかった)。",
+  "price_verified": "unverified",
+  "price_unverified_reason": "yfinance経由のfinance.yahoo.com系ホスト(query2.finance.yahoo.com等)がこのセッションのネットワークポリシーで403ブロックされ、当日の5分足・日足データを取得できなかった",
+  "outlook": {
+   "next_trend": "unknown",
+   "expected_closes": []
+  }
+ }
+}
