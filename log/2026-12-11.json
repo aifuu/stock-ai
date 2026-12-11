@@ -1,0 +1,131 @@
+{
+ "schema": 1,
+ "date": "2026-12-11",
+ "generated_at": "2026-12-11T15:50:57+09:00",
+ "decision": {
+  "date": "2026-12-11",
+  "trend": "down",
+  "trend_reason": "急落補助条件: 前日確定比-3.64% <= -1.5%",
+  "trend_data_as_of": "2026-12-10",
+  "ma_short": 59487.0,
+  "ma_long": 59243.9,
+  "last_confirmed_close": 58200.0,
+  "last_confirmed_change_pct": -0.03642384105960261,
+  "policy_file": "strategy_policy.json",
+  "policy_hash": "cf106bdc4c56",
+  "entry_allowed": true,
+  "entry_block_reason": null,
+  "intraday_crash_brake": false,
+  "crash_brake_reason": null
+ },
+ "closed_today": [
+  {
+   "track": "daytrade",
+   "ticker": "5706.T",
+   "company": null,
+   "direction": "SHORT",
+   "entry_date": "2026-12-11",
+   "entry_time": "13:15",
+   "entry_price": 1168.5,
+   "exit_date": "2026-12-11",
+   "exit_time": "15:21",
+   "exit_price": 1157.0,
+   "shares": 800.0,
+   "result": "FORCED_EXIT",
+   "pnl": 9200.0
+  }
+ ],
+ "pnl_by_track": {
+  "daytrade": 9200.0
+ },
+ "losses": [],
+ "positions": [
+  {
+   "ticker": "8308.T",
+   "company": "りそなホールディングス",
+   "direction": "SHORT",
+   "entry_date": "2026-12-11",
+   "entry_time": "09:05",
+   "entry_price": 1931.5,
+   "shares": 600,
+   "tp": 1612.5066607387657,
+   "sl": 2011.2483348153087,
+   "hold_days": 1,
+   "current_price": 1908.5,
+   "unrealized_pnl": 12532.8,
+   "track": "top1"
+  }
+ ],
+ "capital": {
+  "top1": {
+   "capital": 1270169.4336757327,
+   "peak": 1380456.1837484099,
+   "dd_pct": 7.989
+  },
+  "macd_top": {
+   "capital": 1093325.2300000002,
+   "peak": 1115745.4725000001,
+   "dd_pct": 2.009
+  },
+  "macd_mid": {
+   "capital": 1034012.0175000002,
+   "peak": 1071501.6775000002,
+   "dd_pct": 3.499
+  },
+  "macd_bottom": {
+   "capital": 1023088.945,
+   "peak": 1042215.6075,
+   "dd_pct": 1.835
+  }
+ },
+ "history_counts": {
+  "top1": 26,
+  "daytrade": 55,
+  "macd_top": 23,
+  "macd_mid": 10,
+  "macd_bottom": 8
+ },
+ "cadence": {
+  "status": "ok",
+  "commits": 89,
+  "first": "08:13",
+  "last": "15:30",
+  "max_gap_min": 6,
+  "gaps_over_threshold": [],
+  "threshold_min": 12
+ },
+ "previous_outlook_grade": {
+  "status": "graded",
+  "previous_date": "2026-12-10",
+  "trend": {
+   "predicted": "unknown",
+   "actual": "down",
+   "hit": null
+  },
+  "expected_closes": [],
+  "unexpected_closes": [
+   {
+    "track": "daytrade",
+    "ticker": "5706.T"
+   }
+  ],
+  "closes_hit": 0,
+  "closes_expected": 0
+ },
+ "review": {
+  "kaiko": "本日(2026-12-11)は損失なし。デイトレ track で5706.T(空売り)が13:15エントリー、15:21に通常のFORCED_EXIT(当日引け決済)でpnl+9,200円の利益。TOP1 trackは8308.T(りそなHD)を空売りで新規建て(600株、建値1931.5円、評価益+12,532.8円)。前営業日(12/10)の展望はtrend predicted=unknown(判定不能)で、actual=downだったため的中/不的中の判定不可(hit=null)。前日の想定決済(expected_closes)は無かったが、5706.T(デイトレ)が想定外決済として記録された。ただしこれはpnl+9,200円の利益での通常のデイトレ当日引け決済であり、異常ではない。",
+  "tenbou": "本日の daily_decision.json では futures MA5(ma_short)=59487.0 > MA20(ma_long)=59243.9 とやや上向きだが、前日確定比-3.64%の急落のため急落補助条件(<=-1.5%)が発動しtrend=down(空売り方向)で運用。翌営業日はこの急落補助の反動とMA関係の綱引きで判定は不透明なためnext_trend=unknown とする。保有中のTOP1 8308.T(空売り、建値1931.5円、SL2011.25円、TP1612.51円、hold_days=1)は翌営業日のHOLD_LIMIT決済が見込まれる。デイトレ・MACD各trackは現在ポジションなし。",
+  "kensho": "本日は損失が無いため価格照合は必須ではない。デイトレ5706.Tの建値1168.5円→決済1157.0円(SHORT, pnl+9,200円, FORCED_EXIT)、TOP1 8308.Tの建値1931.5円(decision_price2019.0円からの次バー始値約定)は記録フォーマット・約定方式(次の足の始値)に矛盾なく、ルール通りの動きと判断。cadence(記録間隔)は最大gap6分で閾値12分未満、実行抜けの疑いなし。",
+  "price_verified": "not_needed",
+  "price_unverified_reason": "",
+  "outlook": {
+   "next_trend": "unknown",
+   "expected_closes": [
+    {
+     "track": "top1",
+     "ticker": "8308.T"
+    }
+   ]
+  }
+ }
+}
