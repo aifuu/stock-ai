@@ -1,0 +1,154 @@
+{
+ "schema": 1,
+ "date": "2026-12-14",
+ "generated_at": "2026-12-14T15:51:03+09:00",
+ "decision": {
+  "date": "2026-12-14",
+  "trend": "down",
+  "trend_reason": "急落補助条件: 前日確定比-2.33% <= -1.5%",
+  "trend_data_as_of": "2026-12-11",
+  "ma_short": 58814.0,
+  "ma_long": 59023.25,
+  "last_confirmed_close": 56815.0,
+  "last_confirmed_change_pct": -0.023293794051916783,
+  "policy_file": "strategy_policy.json",
+  "policy_hash": "cf106bdc4c56",
+  "entry_allowed": true,
+  "entry_block_reason": null,
+  "intraday_crash_brake": false,
+  "crash_brake_reason": null
+ },
+ "closed_today": [
+  {
+   "track": "daytrade",
+   "ticker": "5706.T",
+   "company": null,
+   "direction": "SHORT",
+   "entry_date": "2026-12-14",
+   "entry_time": "10:00",
+   "entry_price": 1168.5,
+   "exit_date": "2026-12-14",
+   "exit_time": "15:21",
+   "exit_price": 1172.0,
+   "shares": 800.0,
+   "result": "FORCED_EXIT",
+   "pnl": -2800.0
+  }
+ ],
+ "pnl_by_track": {
+  "daytrade": -2800.0
+ },
+ "losses": [
+  {
+   "track": "daytrade",
+   "ticker": "5706.T",
+   "company": null,
+   "direction": "SHORT",
+   "entry_date": "2026-12-14",
+   "entry_time": "10:00",
+   "entry_price": 1168.5,
+   "exit_date": "2026-12-14",
+   "exit_time": "15:21",
+   "exit_price": 1172.0,
+   "shares": 800.0,
+   "result": "FORCED_EXIT",
+   "pnl": -2800.0
+  }
+ ],
+ "positions": [
+  {
+   "ticker": "8308.T",
+   "company": "りそなホールディングス",
+   "direction": "SHORT",
+   "entry_date": "2026-12-11",
+   "entry_time": "09:05",
+   "entry_price": 1931.5,
+   "shares": 600,
+   "tp": 1612.5066607387657,
+   "sl": 2011.2483348153087,
+   "hold_days": 1,
+   "current_price": 1903.0,
+   "unrealized_pnl": 15834.615,
+   "track": "top1"
+  }
+ ],
+ "capital": {
+  "top1": {
+   "capital": 1270169.4336757327,
+   "peak": 1380456.1837484099,
+   "dd_pct": 7.989
+  },
+  "macd_top": {
+   "capital": 1093325.2300000002,
+   "peak": 1115745.4725000001,
+   "dd_pct": 2.009
+  },
+  "macd_mid": {
+   "capital": 1034012.0175000002,
+   "peak": 1071501.6775000002,
+   "dd_pct": 3.499
+  },
+  "macd_bottom": {
+   "capital": 1023088.945,
+   "peak": 1042215.6075,
+   "dd_pct": 1.835
+  }
+ },
+ "history_counts": {
+  "top1": 26,
+  "daytrade": 56,
+  "macd_top": 23,
+  "macd_mid": 10,
+  "macd_bottom": 8
+ },
+ "cadence": {
+  "status": "ok",
+  "commits": 89,
+  "first": "08:13",
+  "last": "15:30",
+  "max_gap_min": 6,
+  "gaps_over_threshold": [],
+  "threshold_min": 12
+ },
+ "previous_outlook_grade": {
+  "status": "graded",
+  "previous_date": "2026-12-11",
+  "trend": {
+   "predicted": "unknown",
+   "actual": "down",
+   "hit": null
+  },
+  "expected_closes": [
+   {
+    "track": "top1",
+    "ticker": "8308.T",
+    "closed": false,
+    "still_open": true
+   }
+  ],
+  "unexpected_closes": [
+   {
+    "track": "daytrade",
+    "ticker": "5706.T"
+   }
+  ],
+  "closes_hit": 0,
+  "closes_expected": 1
+ },
+ "review": {
+  "kaiko": "daytradeトラックで5706.T SHORTが損失。entry 1168.5円(10:00)→exit 1172.0円(15:21, FORCED_EXIT時間切れ決済), 800株, 損益-2,800円。当日は先物前日確定比-2.33%(MA5=58814<MA20=59023.25)で「下落」判定、direction_gateはshort_only_down_dayで空売りのみ許可され、方向自体は地合いと一致していた。しかし個別銘柄は寄り後に反発し、MFE+14,800円まで含み益が乗った後に失速、MAE-17,200円まで振れて大引け強制決済で-2,800円の損失となった。地合い判定と売買方向は整合していたが、個別銘柄の値動きが逆行した典型的な日計りの振れ負け。",
+  "tenbou": "先物MA5=58814.0 < MA20=59023.25(乖離-209pt, -0.35%)で基調はなお弱気寄り。直近2営業日(12/11 -3.64%, 12/14 -2.33%)と続落しており、翌営業日(12/15)も急落補助継続でdown判定となる可能性が高いが、連続下落後の反発(急騰補助+1.5%条件)の可能性も排除できない。保有中はprofit_top10の8308.T(りそなHD)SHORT(entry 2026-12-11 @1931.5円、TP1612.5/SL2011.2、hold_days=1でpolicy上限1日に到達)で、翌営業日にHOLD_LIMIT決済が見込まれる。daytrade/MACD(top/mid/bottom)は保有ポジションなしでフラット。",
+  "kensho": "5706.Tの記録: entry_price=1168.5(10:00約定、decision_next_bar_open_v2=次足始値方式)、exit_price=1172.0(15:21、FORCED_EXITは日計り規定の強制決済時刻どおり)。約定方式・決済トリガーともにルールどおりでバグの疑いは無い。ただし当日5分足との実価格照合はyfinance経由の取得がネットワークプロキシでブロックされ(HTTP403, query2.finance.yahoo.com拒否)実施できなかった。",
+  "price_verified": "unverified",
+  "price_unverified_reason": "yfinance fetch blocked by agent proxy (curl exit 7 / HTTP 403, query2.finance.yahoo.com disallowed by session network policy) - could not retrieve 5706.T intraday bars for cross-check",
+  "outlook": {
+   "next_trend": "down",
+   "expected_closes": [
+    {
+     "track": "top1",
+     "ticker": "8308.T"
+    }
+   ]
+  }
+ }
+}
