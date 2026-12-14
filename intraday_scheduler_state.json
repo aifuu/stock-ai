@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-14",
-  "phase": "closed",
+  "date": "2026-12-15",
+  "phase": "premarket",
   "premarket_done": true,
-  "open_rescore_done": true,
-  "final_decision_done": true,
+  "open_rescore_done": false,
+  "final_decision_done": false,
   "last_exit_by_ticker": {},
-  "updated_at": "2026-12-14T15:30:00.372575+09:00"
+  "updated_at": "2026-12-15T08:41:44.387853+09:00"
 }
