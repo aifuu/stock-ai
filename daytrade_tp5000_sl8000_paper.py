@@ -688,7 +688,8 @@ def _vwap_deviation_pct(bars, price, window=78):
     return (price - vwap) / vwap * 100.0
 
 
-def _select_top1(top10, cooldowns, now, budget=BUDGET_JPY, block_buy=False, atr_fn=None):
+def _select_top1(top10, cooldowns, now, budget=BUDGET_JPY, block_buy=False, atr_fn=None,
+                 block_buy_reason="brake_buy"):
     """Walks the already regime-filtered, profit_priority-ordered TOP10
     (run_profit_loop.scan_candidates_fixed()'s output -- the exact same
     ranking run_profit_loop.open_top1_only() uses) and returns
@@ -712,7 +713,7 @@ def _select_top1(top10, cooldowns, now, budget=BUDGET_JPY, block_buy=False, atr_
         if not ticker:
             continue
         if block_buy and str(c.get("direction", "BUY")).upper() == "BUY":
-            skipped.append((ticker, "brake_buy"))
+            skipped.append((ticker, block_buy_reason))
             continue
         raw = cooldowns.get(ticker)
         if raw:
@@ -782,8 +783,14 @@ def _try_entry(state, now, today):
     block_buy = daily_decision.todays_crash_brake(now)
     if block_buy:
         print(f"🛑 daytrade: {daily_decision.CRASH_BRAKE_MESSAGE}")
+    # ★追加(2026-12-15 オーナー承認): 急騰補助の日(前日確定比>=+1.5%)は新規買いを見送る
+    # (空売り候補は従来どおり)。急落ブレーキが無い日だけ理由を"surge_buy"として記録する。
+    buy_skip_reason = "brake_buy"
+    if not block_buy and daily_decision.todays_surge_assist(now):
+        block_buy, buy_skip_reason = True, "surge_buy"
+        print("📈 daytrade: 急騰補助の日のため新規買いを見送り(空売りは継続)")
     chosen, skipped = _select_top1(top10, state.setdefault("last_exit_by_ticker", {}), now,
-                                   block_buy=block_buy,
+                                   block_buy=block_buy, block_buy_reason=buy_skip_reason,
                                    atr_fn=lambda t: _atr_for_selection(t, today))
     if chosen is None:
         print("⏸ daytrade: cooldown/予算により新規エントリ可能な候補なし")
