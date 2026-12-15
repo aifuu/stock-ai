@@ -242,6 +242,36 @@ ATR_PERIOD = 14
 ATR_TP_MULT = 1.0
 ATR_SL_MULT = 0.5
 EXIT_RULE_ATR = "atr_tp1.0_sl0.5"
+
+# ★追加(2026-12-15 オーナー承認「明日から組んで」): 1回の損失をそろえる株数決定。
+# 損切り(ATR×ATR_SL_MULT)に達したときの損失がRISK_PER_TRADE_JPY以内になる株数
+# (100株単位で切り捨て)と、従来の予算で買える株数の小さい方を使う。100株でも
+# 上限を超える銘柄は選ばず、TOP10の次の候補へ進む(TOP10内の順位に予測力が
+# 無いことを12/15の検証で確認済み)。利確・損切りの幅や方向の判定は変えない。
+RISK_PER_TRADE_JPY = float(os.getenv("DAYTRADE_RISK_JPY", "15000"))
+SIZING_RULE = f"equal_risk_{int(RISK_PER_TRADE_JPY)}"
+
+
+def _risk_shares(atr_val, risk_jpy=None):
+    """損切り(ATR×ATR_SL_MULT)時の損失がrisk_jpy以内に収まる最大株数(100株単位)。
+    ATRが不正なら0(=建てない)。"""
+    risk = RISK_PER_TRADE_JPY if risk_jpy is None else float(risk_jpy)
+    try:
+        stop = ATR_SL_MULT * float(atr_val)
+    except (TypeError, ValueError):
+        return 0
+    if not (math.isfinite(stop) and stop > 0):
+        return 0
+    return (int(risk // stop) // LOT_SIZE) * LOT_SIZE
+
+
+def _atr_for_selection(ticker, today):
+    """選定時のリスク判定用ATR(_atr_as_ofと同じ値)。日足の取得失敗を
+    _DAILY_BARS_CACHEに残さない(約定確認時に必ず取り直させるため)。"""
+    val = _atr_as_of(ticker, today)
+    if val is None and _DAILY_BARS_CACHE.get(ticker) is None:
+        _DAILY_BARS_CACHE.pop(ticker, None)
+    return val
 LEGACY_EXIT_RULE_LABEL = "yen_tp5000_sl8000"  # documentation only; never written
 
 # Daily bars for ATR, keyed by ticker; cleared at the start of every tick
@@ -658,7 +688,7 @@ def _vwap_deviation_pct(bars, price, window=78):
     return (price - vwap) / vwap * 100.0
 
 
-def _select_top1(top10, cooldowns, now, budget=BUDGET_JPY, block_buy=False):
+def _select_top1(top10, cooldowns, now, budget=BUDGET_JPY, block_buy=False, atr_fn=None):
     """Walks the already regime-filtered, profit_priority-ordered TOP10
     (run_profit_loop.scan_candidates_fixed()'s output -- the exact same
     ranking run_profit_loop.open_top1_only() uses) and returns
@@ -667,7 +697,12 @@ def _select_top1(top10, cooldowns, now, budget=BUDGET_JPY, block_buy=False):
     lot (or None if none qualify), and skipped is the ordered list of
     (ticker, reason) pairs for every higher-ranked candidate walked past
     before it (reason is one of 'brake_buy', 'cooldown', 'no_price',
-    'budget') -- kept for audit on the pending/history row. block_buy=True
+    'budget', 'risk') -- kept for audit on the pending/history row.
+    atr_fn(ticker) -> ATR or None: when given (live entries), a candidate whose
+    100 shares would already lose more than RISK_PER_TRADE_JPY at the ATR stop
+    is skipped as 'risk' (2026-12-15 equal-risk sizing). An unknown ATR (None or
+    an exception) is NOT skipped here: _check_pending_fill() enforces the risk
+    sizing and cancels on a missing ATR exactly as before. block_buy=True
     (intraday crash brake active) skips every BUY candidate as 'brake_buy';
     SHORT candidates are unaffected.
     """
@@ -695,6 +730,14 @@ def _select_top1(top10, cooldowns, now, budget=BUDGET_JPY, block_buy=False):
         if (int(budget // price) // LOT_SIZE) * LOT_SIZE <= 0:
             skipped.append((ticker, "budget"))
             continue
+        if atr_fn is not None:
+            try:
+                atr_val = atr_fn(ticker)
+            except Exception:
+                atr_val = None
+            if atr_val is not None and _risk_shares(atr_val) < LOT_SIZE:
+                skipped.append((ticker, "risk"))
+                continue
         return c, skipped
     return None, skipped
 
@@ -740,7 +783,8 @@ def _try_entry(state, now, today):
     if block_buy:
         print(f"🛑 daytrade: {daily_decision.CRASH_BRAKE_MESSAGE}")
     chosen, skipped = _select_top1(top10, state.setdefault("last_exit_by_ticker", {}), now,
-                                   block_buy=block_buy)
+                                   block_buy=block_buy,
+                                   atr_fn=lambda t: _atr_for_selection(t, today))
     if chosen is None:
         print("⏸ daytrade: cooldown/予算により新規エントリ可能な候補なし")
         return None
@@ -859,6 +903,11 @@ def _check_pending_fill(state, now, today):
     if atr_val is None:
         _cancel_pending(state, "CANCELLED_NO_FILL_NO_ATR", now)
         return []
+    # ★追加(2026-12-15): 1回の損失をそろえる(RISK_PER_TRADE_JPY参照)。
+    shares = min(shares, _risk_shares(atr_val))
+    if shares < LOT_SIZE:
+        _cancel_pending(state, "CANCELLED_NO_FILL_RISK", now)
+        return []
     tp, sl, tp_pct, sl_pct = _atr_tp_sl_prices(fill_price, direction, atr_val)
     now_naive = now.replace(tzinfo=None)
     data_delay_minutes = (now_naive - fill_bar_time).total_seconds() / 60.0
@@ -886,6 +935,7 @@ def _check_pending_fill(state, now, today):
         "fee_rate": pending.get("fee_rate", FEE_RATE),
         "exit_rule": EXIT_RULE_ATR, "atr": atr_val,
         "atr_tp_mult": ATR_TP_MULT, "atr_sl_mult": ATR_SL_MULT,
+        "sizing_rule": SIZING_RULE, "risk_jpy": ATR_SL_MULT * atr_val * shares,
     }
     assert pd.Timestamp(position["fill_bar_time"]) >= pd.Timestamp(position["decision_time"]), (
         "invariant violated: fill_bar_time < decision_time"
@@ -952,6 +1002,8 @@ def _close_position(state, now, exit_price, reason, exit_ts):
         # its old yen TP/SL until close) are never rewritten and read back
         # empty, defined to mean LEGACY_EXIT_RULE_LABEL ('yen_tp5000_sl8000').
         "exit_rule": pos.get("exit_rule"), "atr": pos.get("atr"),
+        # ★追加(2026-12-15): 株数決定ルールと損切り時の想定損失(同じ列追加の仕組み)。
+        "sizing_rule": pos.get("sizing_rule"), "risk_jpy": pos.get("risk_jpy"),
     }
     append_history(row)
     state.setdefault("last_exit_by_ticker", {})[pos["ticker"]] = pd.Timestamp(now).isoformat()

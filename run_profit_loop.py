@@ -286,6 +286,12 @@ def open_top1_only(state,policy,candidates,today):
             skipped_unaffordable.append(ticker)
             print(f"⏭ 資金不足のため見送り: {ticker} 100株={price*app.LOT_SIZE:,.0f}円 > 残り{cash_remaining:,.0f}円")
             continue
+        # ★追加(2026-12-15 オーナー承認): 100株でも1回の損失上限(総資産×TOP1_RISK_CAP_PCT)を
+        # 超える候補は選ばず次の候補へ進む(資金不足と同じ扱い。順位に予測力が無いことは検証済み)。
+        if app._cap_shares_by_risk(app.LOT_SIZE,price,candidate.get("sl"),capital)<app.LOT_SIZE:
+            skipped_unaffordable.append(ticker)
+            print(f"⏭ 1回の損失上限を100株でも超えるため見送り: {ticker}")
+            continue
         eligible.append(candidate)
     if not eligible:print("⏸ 候補内に新規エントリ可能なTOP1なし");return []
     top1=eligible[0]
