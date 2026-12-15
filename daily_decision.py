@@ -234,6 +234,22 @@ def todays_crash_brake(now=None, path=None):
     return bool(d and d.get("date") == _now(now).date().isoformat() and d.get("intraday_crash_brake"))
 
 
+def todays_surge_assist(now=None, path=None):
+    """判断ファイルを読むだけ(作成・再判定しない)で、当日が急騰補助の日
+    (前日確定比 >= futures_trend.SURGE_THRESHOLD)かを返す。当日分が無い/壊れている/
+    数値が不正ならFalse(=従来どおり)。ネットワークアクセスは一切行わない。
+    ★追加(2026-12-15 オーナー承認): デイトレはこの日の新規買いを見送る(12/15の検証で、
+    急騰補助の日の10時の買いは2024-26年・2010-18年とも一貫してマイナス)。"""
+    d = _read(path or DECISION_FILE)
+    if not d or d.get("date") != _now(now).date().isoformat():
+        return False
+    try:
+        chg = float(d.get("last_confirmed_change_pct"))
+    except (TypeError, ValueError):
+        return False
+    return chg >= futures_trend.SURGE_THRESHOLD
+
+
 def todays_trend(now=None, path=None):
     """判断ファイルを読むだけ(作成・再判定しない)で、当日分のtrendを返す。
 
