@@ -39,6 +39,18 @@ def select_policy_file():
     return policy_file, result
 INITIAL_CAPITAL=float(os.getenv('AI_INITIAL_CAPITAL','1000000')); TOP_N=10; MAX_TRADES_PER_TICKER_PER_DAY=10; MAX_TOTAL_TRADES_PER_DAY=30; FEE_RATE=float(os.getenv('INTRADAY_FEE_RATE','0.00055')); FORCED_EXIT=dtime(15,25); SHORT_ENABLED=os.getenv('ENABLE_SHORT_PAPER','1').lower() in ('1','true','yes','on'); LOT_SIZE=100
 
+# ★追加(2026-12-15 オーナー承認「明日から組んで」): TOP1の1回の損失上限。損切り(候補のsl)に
+# 達したときの損失が総資産×TOP1_RISK_CAP_PCT以内になるよう株数を抑える(100株単位で切り捨て)。
+# slが無い/不正な候補(旧データ)には上限をかけない。売買の選定・利確/損切り幅は変えない。
+TOP1_RISK_CAP_PCT=float(os.getenv('TOP1_RISK_CAP_PCT','0.03'))
+
+def _cap_shares_by_risk(shares,price,sl,capital):
+    try:stop=abs(float(price)-float(sl))
+    except (TypeError,ValueError):return shares
+    if not(math.isfinite(stop) and stop>0):return shares
+    cap=(int(float(capital)*TOP1_RISK_CAP_PCT//stop)//LOT_SIZE)*LOT_SIZE
+    return min(int(shares),cap)
+
 def discord_send(message,required=False):
     webhook=os.getenv('DISCORD_WEBHOOK','').strip()
     if not webhook:
@@ -216,6 +228,9 @@ def open_positions(s,policy,cands,today):
         if shares<LOT_SIZE:
             shares=LOT_SIZE if remaining>=price*LOT_SIZE else 0
         if shares<=0:continue
+        shares=_cap_shares_by_risk(shares,price,c.get('sl'),capital)
+        if shares<LOT_SIZE:
+            print(f"⏭ 1回の損失上限({TOP1_RISK_CAP_PCT*100:.0f}%)を100株でも超えるため見送り: {c['ticker']}");continue
         invested=shares*price
         if invested>remaining:continue
         remaining-=invested
