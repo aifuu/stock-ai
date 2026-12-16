@@ -1,0 +1,157 @@
+{
+ "schema": 1,
+ "date": "2026-12-16",
+ "generated_at": "2026-12-16T15:51:48+09:00",
+ "decision": {
+  "date": "2026-12-16",
+  "trend": "down",
+  "trend_reason": "MA5=58236.0 < MA20=58799.5",
+  "trend_data_as_of": "2026-12-15",
+  "ma_short": 58236.0,
+  "ma_long": 58799.5,
+  "last_confirmed_close": 58205.0,
+  "last_confirmed_change_pct": 0.010678937315506065,
+  "policy_file": "strategy_policy.json",
+  "policy_hash": "cf106bdc4c56",
+  "entry_allowed": true,
+  "entry_block_reason": null,
+  "intraday_crash_brake": false,
+  "crash_brake_reason": null
+ },
+ "closed_today": [
+  {
+   "track": "daytrade",
+   "ticker": "5801.T",
+   "company": null,
+   "direction": "SHORT",
+   "entry_date": "2026-12-16",
+   "entry_time": "10:00",
+   "entry_price": 1935.5,
+   "exit_date": "2026-12-16",
+   "exit_time": "15:20",
+   "exit_price": 1986.5,
+   "shares": 100.0,
+   "result": "FORCED_EXIT",
+   "pnl": -5100.0
+  }
+ ],
+ "pnl_by_track": {
+  "daytrade": -5100.0
+ },
+ "losses": [
+  {
+   "track": "daytrade",
+   "ticker": "5801.T",
+   "company": null,
+   "direction": "SHORT",
+   "entry_date": "2026-12-16",
+   "entry_time": "10:00",
+   "entry_price": 1935.5,
+   "exit_date": "2026-12-16",
+   "exit_time": "15:20",
+   "exit_price": 1986.5,
+   "shares": 100.0,
+   "result": "FORCED_EXIT",
+   "pnl": -5100.0
+  }
+ ],
+ "positions": [
+  {
+   "ticker": "8035.T",
+   "company": "東京エレクトロン",
+   "direction": "SHORT",
+   "entry_date": "2026-12-15",
+   "entry_time": "09:05",
+   "entry_price": 7613.0,
+   "shares": 100,
+   "tp": 5080.566925243769,
+   "sl": 8246.108268689059,
+   "hold_days": 3,
+   "current_price": 8095.0,
+   "unrealized_pnl": -49063.939999999995,
+   "track": "top1"
+  },
+  {
+   "ticker": "5706.T",
+   "company": "三井金属鉱業",
+   "direction": "SHORT",
+   "entry_date": "2026-12-16",
+   "entry_time": "09:25",
+   "entry_price": 1147.5,
+   "shares": 300,
+   "tp": 695.3614981102493,
+   "sl": 1260.5346254724377,
+   "hold_days": 1,
+   "current_price": 1178.5,
+   "unrealized_pnl": -9683.789999999999,
+   "track": "top1"
+  }
+ ],
+ "capital": {
+  "top1": {
+   "capital": 1287805.0386757327,
+   "peak": 1380456.1837484099,
+   "dd_pct": 6.712
+  },
+  "macd_top": {
+   "capital": 1093325.2300000002,
+   "peak": 1115745.4725000001,
+   "dd_pct": 2.009
+  },
+  "macd_mid": {
+   "capital": 1034012.0175000002,
+   "peak": 1071501.6775000002,
+   "dd_pct": 3.499
+  },
+  "macd_bottom": {
+   "capital": 1023088.945,
+   "peak": 1042215.6075,
+   "dd_pct": 1.835
+  }
+ },
+ "history_counts": {
+  "top1": 27,
+  "daytrade": 58,
+  "macd_top": 23,
+  "macd_mid": 10,
+  "macd_bottom": 8
+ },
+ "cadence": {
+  "status": "ok",
+  "commits": 165,
+  "first": "01:59",
+  "last": "15:30",
+  "max_gap_min": 6,
+  "gaps_over_threshold": [],
+  "threshold_min": 12
+ },
+ "previous_outlook_grade": {
+  "status": "graded",
+  "previous_date": "2026-12-15",
+  "trend": {
+   "predicted": "unknown",
+   "actual": "down",
+   "hit": null
+  },
+  "expected_closes": [],
+  "unexpected_closes": [
+   {
+    "track": "daytrade",
+    "ticker": "5801.T"
+   }
+  ],
+  "closes_hit": 0,
+  "closes_expected": 0
+ },
+ "review": {
+  "kaiko": "本日(2026-12-16)、デイトレ(daytrade_tp5000_sl8000)で5801.Tを10:00に1935.5円でSHORTエントリーし、15:20に1986.5円で強制決済、損失-5,100円(-2.63%)。SLは2031.86円でSL到達はしていないが、場中ずっと建値を上回ったまま含み損を抱え続け、当日手仕舞いルールで決済された。エントリー根拠はdaily_decision.jsonのtrend=down(futures MA5=58236.0 < MA20=58799.5、前日確定比+1.07%、MAクロスのみによる通常判定で急落補助条件は不発動)で、short_only_down_dayゲートに基づく空売り。しかし前営業日(12/15)の先物は「急騰補助条件(+2.89%)」で急騰判定が出たばかりで、地合いが強い中でのMAベース下げ判定と、実際の個別銘柄(5801.T)の上昇(+2.6%)が逆行した形。TOP10側の保有ポジション(8035.T, 5706.T)も同様に含み損のSHORTで、直近の地合い(上昇)とポジション方向が逆を向いている。",
+  "tenbou": "先物は直近でMA5=58236.0 < MA20=58799.5(down)だが、前日確定比+1.07%のプラスで、急騰・急落補助条件(±1.5%)には未到達のため通常のMA判定が継続する見込み。保有中: TOP1 8035.T(東京エレクトロン、SHORT、建値7613円、現在値8095円、含み損-49,064円、SL8246円・TP5081円、12/15エントリーで保有5営業日上限内)、TOP1 5706.T(三井金属鉱業、SHORT、建値1147.5円、現在値1178.5円、含み損-9,684円、SL1260.5円・TP695円、12/16新規エントリー)。両方ともSL未達だが含み損が拡大傾向。翌営業日もMA基調が下げ継続なら同様のshort方向エントリーが続く可能性があり、直近の上昇地合いが続く場合はさらに含み損が拡大するリスクがある。",
+  "kensho": "5801.Tの建値1935.5円・決済値1986.5円の当日実勢レンジ内かはyfinanceがネットワークポリシーで403ブロックされており個別照合は未実施。記録上はfill_method(decision_next_bar_open_v2)、fill_bar_time(2026-12-16T10:00:00)、SL/TP水準(SL2031.86/TP1742.79)との整合は取れており、SL到達前に当日の強制決済ルール(15:20、デイトレの手仕舞い)で決済されている点はルール通りの挙動に見え、バグの兆候は無い。",
+  "price_verified": "unverified",
+  "price_unverified_reason": "yfinanceがエージェントプロキシのネットワークポリシーでquery2.finance.yahoo.com等への接続を403で拒否しており、個別銘柄・日経平均・先物の実勢価格を取得できなかった。",
+  "outlook": {
+   "next_trend": "down",
+   "expected_closes": []
+  }
+ }
+}
