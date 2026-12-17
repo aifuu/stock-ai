@@ -194,15 +194,64 @@ def _confirmed_only(d, today):
     return d[(days < pd.Timestamp(today)) & (days.dayofweek < 5)]
 
 
-def confirmed_trend(today, downloader=None):
+def _download_hourly(ticker, period="60d"):
+    """壊れた日足の補正用に60分足を取得する(indexはJSTのtz無し)。失敗時はNone。"""
+    try:
+        h = yf.download(ticker, period=period, interval="60m", auto_adjust=False, progress=False, threads=False)
+        if h is None or h.empty:
+            return None
+        if isinstance(h.columns, pd.MultiIndex):
+            h.columns = h.columns.get_level_values(0)
+        h.index = pd.to_datetime(h.index)
+        if getattr(h.index, "tz", None) is not None:
+            h.index = h.index.tz_convert("Asia/Tokyo").tz_localize(None)
+        return h.sort_index()
+    except Exception:
+        return None
+
+
+def _repair_broken_bars(d, hourly_downloader):
+    """★修正(2026-12-17 バグ修正・オーナー承認): Yahooの先物日足が出来高<=1・始値=高値=安値=終値の
+    「壊れた足」になり、値も実勢から最大2%程度ずれて後日書き換わる事象(9/17-11/11, 12/10-12/16)。
+    判定に使う直近MA_LONG+1本のうち、出来高<=1の足の終値を60分足の
+    「その日のセッション(当日07:00〜翌日07:00 JST)の最後の終値」で置き換える。
+    戻り値: (補正後のd, 補正した日付リスト)。補正できない足があれば(None, 日付リスト)。
+    """
+    if d is None or d.empty or "Volume" not in d.columns:
+        return d, []
+    window = d.tail(MA_LONG + 1)
+    vol = pd.to_numeric(window["Volume"], errors="coerce")
+    bad_days = list(window.index[(vol <= 1).fillna(False).to_numpy()])
+    if not bad_days:
+        return d, []
+    h = hourly_downloader(FUTURES_TICKER)
+    if h is None or h.empty or "Close" not in h.columns:
+        return None, bad_days
+    d = d.copy()
+    for day in bad_days:
+        start = pd.Timestamp(day).normalize() + pd.Timedelta(hours=7)
+        w = h[(h.index >= start) & (h.index < start + pd.Timedelta(days=1))]["Close"].dropna()
+        if w.empty:
+            return None, bad_days
+        d.loc[day, "Close"] = float(w.iloc[-1])
+    return d, bad_days
+
+
+def confirmed_trend(today, downloader=None, hourly_downloader=None):
     """tradingday=todayに使うトレンドを、前日までの確定終値だけで判定する。
 
     戻り値はdetect_futures_trend()と同じキー+trend_data_as_of(使った最後の確定日)。
     週次検証の対応付け(候補日dにtrend[d]、翌営業日に建てる)と一致する。
+    壊れた先物日足は60分足で補正し、補正できなければ現物(^N225)に切り替える(2026-12-17)。
+    テストでdownloaderだけを差し替えた場合は、60分足の取得(ネットワーク)を行わない。
     """
     dl = downloader or _download
+    hdl = hourly_downloader or (None if downloader is not None else _download_hourly)
     d = _confirmed_only(dl(FUTURES_TICKER), today)
     source = "futures"
+    repaired = []
+    if hdl is not None and d is not None and len(d) >= MA_LONG + 1:
+        d, repaired = _repair_broken_bars(d, hdl)
     if d is None or len(d) < MA_LONG + 1:
         d = _confirmed_only(dl(FALLBACK_TICKER), today)
         source = "cash_proxy"
@@ -225,6 +274,12 @@ def confirmed_trend(today, downloader=None):
                   f"(MA{MA_SHORT}={ms:.1f}/MA{MA_LONG}={ml:.1f})")
     else:
         reason = f"MA{MA_SHORT}={ms:.1f} {'>=' if trend == UP else '<'} MA{MA_LONG}={ml:.1f}"
+    if repaired:
+        days = ",".join(pd.Timestamp(x).strftime("%m-%d") for x in repaired)
+        if source == "futures":
+            reason += f" [壊れた先物日足{len(repaired)}本を60分足で補正: {days}]"
+        else:
+            reason += f" [先物日足が壊れていて補正不可({days})のため現物で判定]"
     return {
         "trend": trend, "reason": reason, "source": source,
         "ma_short": ms, "ma_long": ml,
