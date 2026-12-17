@@ -1,0 +1,195 @@
+{
+ "schema": 1,
+ "date": "2026-12-17",
+ "generated_at": "2026-12-17T15:51:05+09:00",
+ "decision": {
+  "date": "2026-12-17",
+  "trend": "up",
+  "trend_reason": "急騰補助条件: 前日確定比+4.30% >= +1.5% (MA5=57629.0/MA20=58723.2)",
+  "trend_data_as_of": "2026-12-16",
+  "ma_short": 57629.0,
+  "ma_long": 58723.25,
+  "last_confirmed_close": 59000.0,
+  "last_confirmed_change_pct": 0.04295563019268167,
+  "policy_file": "strategy_policy_up.json",
+  "policy_hash": "cfe6da4cc960",
+  "entry_allowed": true,
+  "entry_block_reason": null,
+  "intraday_crash_brake": false,
+  "crash_brake_reason": null
+ },
+ "closed_today": [
+  {
+   "track": "top1",
+   "ticker": "8035.T",
+   "company": "東京エレクトロン",
+   "direction": "SHORT",
+   "entry_date": "2026-12-15",
+   "entry_time": "09:05",
+   "entry_price": 7613.0,
+   "exit_date": "2026-12-17",
+   "exit_time": "09:20",
+   "exit_price": 8350.0,
+   "shares": 100.0,
+   "result": "SL",
+   "pnl": -74577.965
+  },
+  {
+   "track": "top1",
+   "ticker": "5706.T",
+   "company": "三井金属鉱業",
+   "direction": "SHORT",
+   "entry_date": "2026-12-16",
+   "entry_time": "09:25",
+   "entry_price": 1147.5,
+   "exit_date": "2026-12-17",
+   "exit_time": "11:20",
+   "exit_price": 1260.5346254724377,
+   "shares": 300.0,
+   "result": "SL",
+   "pnl": -34307.71335493427
+  },
+  {
+   "track": "daytrade",
+   "ticker": "7201.T",
+   "company": null,
+   "direction": "SHORT",
+   "entry_date": "2026-12-17",
+   "entry_time": "10:00",
+   "entry_price": 231.1999969482422,
+   "exit_date": "2026-12-17",
+   "exit_time": "15:21",
+   "exit_price": 232.3000030517578,
+   "shares": 2800.0,
+   "result": "FORCED_EXIT",
+   "pnl": -3080.01708984375
+  }
+ ],
+ "pnl_by_track": {
+  "top1": -108885.67,
+  "daytrade": -3080.02
+ },
+ "losses": [
+  {
+   "track": "top1",
+   "ticker": "8035.T",
+   "company": "東京エレクトロン",
+   "direction": "SHORT",
+   "entry_date": "2026-12-15",
+   "entry_time": "09:05",
+   "entry_price": 7613.0,
+   "exit_date": "2026-12-17",
+   "exit_time": "09:20",
+   "exit_price": 8350.0,
+   "shares": 100.0,
+   "result": "SL",
+   "pnl": -74577.965
+  },
+  {
+   "track": "top1",
+   "ticker": "5706.T",
+   "company": "三井金属鉱業",
+   "direction": "SHORT",
+   "entry_date": "2026-12-16",
+   "entry_time": "09:25",
+   "entry_price": 1147.5,
+   "exit_date": "2026-12-17",
+   "exit_time": "11:20",
+   "exit_price": 1260.5346254724377,
+   "shares": 300.0,
+   "result": "SL",
+   "pnl": -34307.71335493427
+  },
+  {
+   "track": "daytrade",
+   "ticker": "7201.T",
+   "company": null,
+   "direction": "SHORT",
+   "entry_date": "2026-12-17",
+   "entry_time": "10:00",
+   "entry_price": 231.1999969482422,
+   "exit_date": "2026-12-17",
+   "exit_time": "15:21",
+   "exit_price": 232.3000030517578,
+   "shares": 2800.0,
+   "result": "FORCED_EXIT",
+   "pnl": -3080.01708984375
+  }
+ ],
+ "positions": [],
+ "capital": {
+  "top1": {
+   "capital": 1178919.3603207984,
+   "peak": 1380456.1837484099,
+   "dd_pct": 14.599
+  },
+  "macd_top": {
+   "capital": 1093325.2300000002,
+   "peak": 1115745.4725000001,
+   "dd_pct": 2.009
+  },
+  "macd_mid": {
+   "capital": 1034012.0175000002,
+   "peak": 1071501.6775000002,
+   "dd_pct": 3.499
+  },
+  "macd_bottom": {
+   "capital": 1023088.945,
+   "peak": 1042215.6075,
+   "dd_pct": 1.835
+  }
+ },
+ "history_counts": {
+  "top1": 29,
+  "daytrade": 59,
+  "macd_top": 23,
+  "macd_mid": 10,
+  "macd_bottom": 8
+ },
+ "cadence": {
+  "status": "ok",
+  "commits": 89,
+  "first": "08:12",
+  "last": "15:30",
+  "max_gap_min": 6,
+  "gaps_over_threshold": [],
+  "threshold_min": 12
+ },
+ "previous_outlook_grade": {
+  "status": "graded",
+  "previous_date": "2026-12-16",
+  "trend": {
+   "predicted": "down",
+   "actual": "up",
+   "hit": false
+  },
+  "expected_closes": [],
+  "unexpected_closes": [
+   {
+    "track": "daytrade",
+    "ticker": "7201.T"
+   },
+   {
+    "track": "top1",
+    "ticker": "5706.T"
+   },
+   {
+    "track": "top1",
+    "ticker": "8035.T"
+   }
+  ],
+  "closes_hit": 0,
+  "closes_expected": 0
+ },
+ "review": {
+  "kaiko": "12/17、TOP1戦略の空売り2銘柄(8035.T 東京エレクトロン: 12/15 09:05 @7613→SL 12/17 09:20 @8350、損失-74,578円/5706.T 三井金属鉱業: 12/16 09:25 @1147.5→SL 12/17 11:20 @1260.53、損失-34,308円)と、デイトレ戦略の7201.T(12/17 10:00 @231.20→強制決済 15:21 @232.30、損失-3,080円)が本日いずれも損失で決済となった。本日の先物トレンド判定は『上げ』(前日確定比+4.30%、MA5=57629.0/MA20=58723.25、急騰補助条件発動)と強い上昇地合いで、3件とも空売りだったため地合いと売買方向が逆行し、揃って損切り・強制決済となった。前営業日(12/16)の展望は『下げ』を予想していたが実際は『上げ』で外れ(previous_outlook_grade: trend.hit=false)、保有していた売り建玉3件はいずれも想定外の決済(unexpected_closes)に該当する。MACD系(top/mid/bottom)は本日ポジションなく損益影響なし。",
+  "tenbou": "翌営業日(12/18)時点でTOP1・デイトレ・MACD(top/mid/bottom)いずれも保有ポジションはゼロのため、決済見込みの建玉はなし。先物の本日終値ベースのMA5/MA20はyfinanceブロックのため取得できず、next_trendは『unknown』とする。TOP1は本日の日次損益が-8.46%(daily_start_capital比)で日次損失上限-1.5%を既に大幅に下回ったため、本日分の新規エントリは仕様通り停止済み。資産面はcapital 1,178,919.36円に対しpeak 1,380,456.18円でドローダウン-14.60%(10-20%帯)のため、ドローダウン連動のポジションサイズ縮小(50%)が発動中であり、翌営業日の新規エントリもこの縮小サイズが適用される見込み。",
+  "kensho": "価格照合: 未検証(yfinanceがネットワークプロキシにより query2.finance.yahoo.com / guce.yahoo.com への接続を403で拒否され、8035.T・5706.T・7201.Tおよび日経平均・NIY=Fの実勢価格を取得できなかったため)。建値・決済値が実際の日中レンジ内か、約定方式(次足始値/始値ギャップ時は始値決済)通りかは本日は検証できていない。一方、状態ファイル(profit_top10_paper_state.json、daytrade_tp5000_sl8000_state.json、nikkei_macd_dip_paper_state_*.json)の構造・必須キーおよびJSONとしての可読性は正常で、positions/tradesフィールドに破損の兆候は見られなかった。",
+  "price_verified": "unverified",
+  "price_unverified_reason": "yfinanceがネットワークプロキシにより403でブロックされ、Yahoo Financeの実勢価格(個別銘柄・日経平均・NIY=F先物)を取得できなかったため",
+  "outlook": {
+   "next_trend": "unknown",
+   "expected_closes": []
+  }
+ }
+}
