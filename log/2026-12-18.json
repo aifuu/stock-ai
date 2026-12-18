@@ -1,0 +1,118 @@
+{
+ "schema": 1,
+ "date": "2026-12-18",
+ "generated_at": "2026-12-18T15:51:33+09:00",
+ "decision": {
+  "date": "2026-12-18",
+  "trend": "up",
+  "trend_reason": "急騰補助条件: 前日確定比+3.15% >= +1.5% (MA5=58902.0/MA20=59014.5) [壊れた先物日足5本を60分足で補正: 12-10,12-11,12-14,12-15,12-16]",
+  "trend_data_as_of": "2026-12-17",
+  "ma_short": 58902.0,
+  "ma_long": 59014.5,
+  "last_confirmed_close": 60780.0,
+  "last_confirmed_change_pct": 0.03148069579974533,
+  "policy_file": "strategy_policy_up.json",
+  "policy_hash": "cfe6da4cc960",
+  "entry_allowed": true,
+  "entry_block_reason": null,
+  "intraday_crash_brake": false,
+  "crash_brake_reason": null
+ },
+ "closed_today": [],
+ "pnl_by_track": {},
+ "losses": [],
+ "positions": [
+  {
+   "ticker": "7261.T",
+   "company": "マツダ",
+   "direction": "SHORT",
+   "entry_date": "2026-12-18",
+   "entry_time": "09:05",
+   "entry_price": 980.5,
+   "shares": 600,
+   "tp": 866.029852714487,
+   "sl": 1009.1175368213783,
+   "hold_days": 3,
+   "current_price": 990.7999877929688,
+   "unrealized_pnl": -6830.521671752929,
+   "track": "top1"
+  },
+  {
+   "ticker": "9202.T",
+   "company": "ANAホールディングス",
+   "direction": "BUY",
+   "entry_date": "2026-12-18",
+   "entry_time": "13:15",
+   "entry_price": 3439.0,
+   "shares": 100,
+   "tp": 3684.9651295618896,
+   "sl": 3357.01162347937,
+   "hold_days": 3,
+   "current_price": 3452.0,
+   "unrealized_pnl": 920.995,
+   "track": "top1"
+  }
+ ],
+ "capital": {
+  "top1": {
+   "capital": 1178919.3603207984,
+   "peak": 1380456.1837484099,
+   "dd_pct": 14.599
+  },
+  "macd_top": {
+   "capital": 1093325.2300000002,
+   "peak": 1115745.4725000001,
+   "dd_pct": 2.009
+  },
+  "macd_mid": {
+   "capital": 1034012.0175000002,
+   "peak": 1071501.6775000002,
+   "dd_pct": 3.499
+  },
+  "macd_bottom": {
+   "capital": 1023088.945,
+   "peak": 1042215.6075,
+   "dd_pct": 1.835
+  }
+ },
+ "history_counts": {
+  "top1": 29,
+  "daytrade": 59,
+  "macd_top": 23,
+  "macd_mid": 10,
+  "macd_bottom": 8
+ },
+ "cadence": {
+  "status": "ok",
+  "commits": 89,
+  "first": "08:12",
+  "last": "15:30",
+  "max_gap_min": 6,
+  "gaps_over_threshold": [],
+  "threshold_min": 12
+ },
+ "previous_outlook_grade": {
+  "status": "graded",
+  "previous_date": "2026-12-17",
+  "trend": {
+   "predicted": "unknown",
+   "actual": "up",
+   "hit": null
+  },
+  "expected_closes": [],
+  "unexpected_closes": [],
+  "closes_hit": 0,
+  "closes_expected": 0
+ },
+ "review": {
+  "kaiko": "2026-12-18は全トラックで本日決済の損失なし(profit_top10_paper/daytrade/MACD top・mid・bottom/all-candidatesいずれもclosed_todayに負けなし)。TOP1は本日新規に7261.T(マツダ、空売り、建値980.5円)と9202.T(ANA、買い、建値3439円)をエントリー、保有継続中。日経先物(NIY=F)は前日確定比+3.15%の急騰でdaily_decision.jsonのtrendは急騰補助によりup判定、MACD3トラックは本日エントリーなし(ポジション0件)。",
+  "tenbou": "先物MA5=58902.0/MA20=59014.5とMA5がMA20をわずかに下回るがクロス寸前、直近4営業日の終値は56815→58205→59000→60780と強い上昇基調。急騰補助(+1.5%以上)・急落補助(-1.5%以上)いずれの閾値を翌営業日に超えるかは翌日の前日比次第で現時点では不明だが、直近モメンタムからはup方向継続の可能性がやや高いとみる。保有中の7261.T(空売り、SL1009.12円、現在990.8円でSLに接近傾向)と9202.T(買い、TP3684.97円/SL3357円、現在3452円で中立)はhold_days=3で本日エントリーのため翌営業日の保有期限到達はなく、TP/SL到達かmarketの急変がない限り翌日は決済見込みなし。",
+  "kensho": "本日は損失決済が無いため価格照合(5分足/日足レンジ内確認)は実施不要。cadence.statusはok(commits=89, first=08:12, last=15:30, max_gap_min=6, gaps_over_threshold無し)で記録抜けの疑いなし。前営業日(2026-12-17)の展望答え合わせはtrend.predicted=unknown/actual=upでhit判定はnull(前回展望が不明判定だったため)、expected_closes/unexpected_closesとも0件で特段の異常なし。",
+  "price_verified": "not_needed",
+  "price_unverified_reason": "",
+  "outlook": {
+   "next_trend": "up",
+   "expected_closes": []
+  }
+ }
+}
