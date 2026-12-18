@@ -251,6 +251,19 @@ EXIT_RULE_ATR = "atr_tp1.0_sl0.5"
 RISK_PER_TRADE_JPY = float(os.getenv("DAYTRADE_RISK_JPY", "15000"))
 SIZING_RULE = f"equal_risk_{int(RISK_PER_TRADE_JPY)}"
 
+# ★追加(2026-12-18 オーナー承認・記録専用): 「モデル地合いbearish × 下げ判定日 × 空売り」
+# (実取引26件で合計-52,675円)に印を付けて記録する。売買・選定・株数は一切変えない。
+WATCH_TAG_BEARISH_DOWNDAY_SHORT = "bearish_downday_short"
+
+
+def _watch_tag(direction, market_regime, trend):
+    """記録専用の監視タグ。該当しなければ空文字(=従来どおり)。"""
+    if (str(direction or "").upper() == "SHORT"
+            and str(market_regime or "").lower() == "bearish"
+            and str(trend or "").lower() == "down"):
+        return WATCH_TAG_BEARISH_DOWNDAY_SHORT
+    return ""
+
 
 def _risk_shares(atr_val, risk_jpy=None):
     """損切り(ATR×ATR_SL_MULT)時の損失がrisk_jpy以内に収まる最大株数(100株単位)。
@@ -805,6 +818,7 @@ def _try_entry(state, now, today):
     now_naive = now.replace(tzinfo=None)
     fill_bar_time = _ceil_bar_time(now_naive)
     skipped_str = ",".join(f"{t}:{r}" for t, r in skipped)
+    entry_trend = daily_decision.todays_trend(now)
 
     pending = {
         "ticker": ticker, "direction": direction,
@@ -827,6 +841,9 @@ def _try_entry(state, now, today):
         # existed are never rewritten and read back empty, defined to mean
         # 0.00055 (this track's fee rate prior to the 2026-10-15 zero-fee change).
         "fee_rate": FEE_RATE,
+        # ★追加(2026-12-18 記録専用): 判断時の当日trendと監視タグ(同じ列追加の仕組み)。
+        "entry_trend": entry_trend,
+        "watch_tag": _watch_tag(direction, chosen.get("market_regime"), entry_trend),
     }
     state["pending"] = pending
     print(f"⏳ daytrade PENDING: {direction} {ticker} decision={now_naive} fill_bar_time>={fill_bar_time}")
@@ -943,6 +960,7 @@ def _check_pending_fill(state, now, today):
         "exit_rule": EXIT_RULE_ATR, "atr": atr_val,
         "atr_tp_mult": ATR_TP_MULT, "atr_sl_mult": ATR_SL_MULT,
         "sizing_rule": SIZING_RULE, "risk_jpy": ATR_SL_MULT * atr_val * shares,
+        "entry_trend": pending.get("entry_trend"), "watch_tag": pending.get("watch_tag", ""),
     }
     assert pd.Timestamp(position["fill_bar_time"]) >= pd.Timestamp(position["decision_time"]), (
         "invariant violated: fill_bar_time < decision_time"
@@ -1011,6 +1029,8 @@ def _close_position(state, now, exit_price, reason, exit_ts):
         "exit_rule": pos.get("exit_rule"), "atr": pos.get("atr"),
         # ★追加(2026-12-15): 株数決定ルールと損切り時の想定損失(同じ列追加の仕組み)。
         "sizing_rule": pos.get("sizing_rule"), "risk_jpy": pos.get("risk_jpy"),
+        # ★追加(2026-12-18 記録専用): 判断時trendと監視タグ(同じ列追加の仕組み)。
+        "entry_trend": pos.get("entry_trend"), "watch_tag": pos.get("watch_tag", ""),
     }
     append_history(row)
     state.setdefault("last_exit_by_ticker", {})[pos["ticker"]] = pd.Timestamp(now).isoformat()
