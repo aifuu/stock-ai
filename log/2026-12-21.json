@@ -1,0 +1,167 @@
+{
+ "schema": 1,
+ "date": "2026-12-21",
+ "generated_at": "2026-12-21T15:51:08+09:00",
+ "decision": {
+  "date": "2026-12-21",
+  "trend": "up",
+  "trend_reason": "MA5=59497.0 >= MA20=59196.8 [壊れた先物日足7本を60分足で補正: 12-10,12-11,12-14,12-15,12-16,12-17,12-18]",
+  "trend_data_as_of": "2026-12-18",
+  "ma_short": 59497.0,
+  "ma_long": 59196.75,
+  "last_confirmed_close": 61465.0,
+  "last_confirmed_change_pct": 0.009940847847518919,
+  "policy_file": "strategy_policy_up.json",
+  "policy_hash": "cfe6da4cc960",
+  "entry_allowed": true,
+  "entry_block_reason": null,
+  "intraday_crash_brake": false,
+  "crash_brake_reason": null
+ },
+ "closed_today": [
+  {
+   "track": "top1",
+   "ticker": "7261.T",
+   "company": "マツダ",
+   "direction": "SHORT",
+   "entry_date": "2026-12-18",
+   "entry_time": "09:05",
+   "entry_price": 980.5,
+   "exit_date": "2026-12-21",
+   "exit_time": "13:00",
+   "exit_price": 1009.1175368213783,
+   "shares": 600.0,
+   "result": "SL",
+   "pnl": -17827.095879978024
+  },
+  {
+   "track": "daytrade",
+   "ticker": "3697.T",
+   "company": null,
+   "direction": "BUY",
+   "entry_date": "2026-12-21",
+   "entry_time": "10:00",
+   "entry_price": 1284.0,
+   "exit_date": "2026-12-21",
+   "exit_time": "15:20",
+   "exit_price": 1285.0,
+   "shares": 400.0,
+   "result": "FORCED_EXIT",
+   "pnl": 400.0
+  }
+ ],
+ "pnl_by_track": {
+  "top1": -17827.1,
+  "daytrade": 400.0
+ },
+ "losses": [
+  {
+   "track": "top1",
+   "ticker": "7261.T",
+   "company": "マツダ",
+   "direction": "SHORT",
+   "entry_date": "2026-12-18",
+   "entry_time": "09:05",
+   "entry_price": 980.5,
+   "exit_date": "2026-12-21",
+   "exit_time": "13:00",
+   "exit_price": 1009.1175368213783,
+   "shares": 600.0,
+   "result": "SL",
+   "pnl": -17827.095879978024
+  }
+ ],
+ "positions": [
+  {
+   "ticker": "9202.T",
+   "company": "ANAホールディングス",
+   "direction": "BUY",
+   "entry_date": "2026-12-18",
+   "entry_time": "13:15",
+   "entry_price": 3439.0,
+   "shares": 100,
+   "tp": 3684.9651295618896,
+   "sl": 3357.01162347937,
+   "hold_days": 3,
+   "current_price": 3508.0,
+   "unrealized_pnl": 6517.915,
+   "track": "top1"
+  }
+ ],
+ "capital": {
+  "top1": {
+   "capital": 1161092.2644408203,
+   "peak": 1380456.1837484099,
+   "dd_pct": 15.891
+  },
+  "macd_top": {
+   "capital": 1093325.2300000002,
+   "peak": 1115745.4725000001,
+   "dd_pct": 2.009
+  },
+  "macd_mid": {
+   "capital": 1034012.0175000002,
+   "peak": 1071501.6775000002,
+   "dd_pct": 3.499
+  },
+  "macd_bottom": {
+   "capital": 1023088.945,
+   "peak": 1042215.6075,
+   "dd_pct": 1.835
+  }
+ },
+ "history_counts": {
+  "top1": 30,
+  "daytrade": 60,
+  "macd_top": 23,
+  "macd_mid": 10,
+  "macd_bottom": 8
+ },
+ "cadence": {
+  "status": "ok",
+  "commits": 89,
+  "first": "08:12",
+  "last": "15:30",
+  "max_gap_min": 6,
+  "gaps_over_threshold": [],
+  "threshold_min": 12
+ },
+ "previous_outlook_grade": {
+  "status": "graded",
+  "previous_date": "2026-12-18",
+  "trend": {
+   "predicted": "up",
+   "actual": "up",
+   "hit": true
+  },
+  "expected_closes": [],
+  "unexpected_closes": [
+   {
+    "track": "daytrade",
+    "ticker": "3697.T"
+   },
+   {
+    "track": "top1",
+    "ticker": "7261.T"
+   }
+  ],
+  "closes_hit": 0,
+  "closes_expected": 0
+ },
+ "review": {
+  "kaiko": "TOP1戦略で7261.T(マツダ)を2026-12-18 09:05にSHORTエントリー(建値980.5円、600株、建玉58.83万円)。エントリー理由は個別銘柄の下落トレンド技術指標(出来高2.1倍｜下落トレンド｜25日線下｜75日線下｜MACD弱い｜RSI33.2｜AI上昇31.1%/下落32.4%｜日経下落)によるもの。ただし同日(2026-12-18)のdaily_decision.jsonでは先物トレンド判定は『急騰補助条件:前日比+3.15%≥+1.5%』でtrend=up(上げ相場バイアス)、すなわち市場全体の地合いは上げ基調の中で個別銘柄の下落判定による逆張りショートだった。週末を挟み本日2026-12-21もdaily_decision.jsonのtrend=up(先物MA5=59497.0≥MA20=59196.8、日経平均は前営業日比+0.99%=61465.0)と継続上昇基調で、7261.Tは980.5円→1009.1175円まで上昇し13:00にSLヒット、損益-17,827円(-3.03%)で確定。地合い(上げ基調)と売買方向(ショート)が逆行した結果の損失。",
+  "tenbou": "先物は本日時点でMA5=59497.0 > MA20=59196.75、前日確定比+0.99%(閾値+1.5%の急騰補助には未到達だが通常のMA判定でtrend=up)となっており、翌営業日(2026-12-22)も上げ基調継続が見込まれる。保有中ポジションはTOP1の9202.T(ANAホールディングス)BUY100株、建値3439.0円、TP3684.97/SL3357.01、現在値3508.0円、含み益+6517.9円。このポジションは建玉記録のhold_days=3(エントリー時の上げ日ポリシーに基づく最大保有3営業日)であり、2026-12-18エントリーを1営業日目とすると2026-12-19(週末)を挟み2026-12-21が2営業日目、2026-12-22が3営業日目=HOLD_LIMIT到達で翌営業日に決済が見込まれる。上げ基調が続けばTP方向への含み益拡大、反落すればSL3357.01が下支え。",
+  "kensho": "yfinanceは本セッションのネットワークポリシーによりquery1/query2.finance.yahoo.com等への接続が403でブロックされ、独立した日足/5分足OHLCデータとの価格照合はできなかった(価格照合:未検証)。記録上は、7261.Tのexit_price(1009.1175368213783)がポジションのsl値(1009.1175368213783)と完全一致しており、ルール通りのSL決済と整合的。fill_methodはエントリー・決済とも『decision_next_bar_open_top1_v1』で一貫しており、約定方式のルール違反は見当たらない。一方、前日(2026-12-18)時点の展望記録ではこの7261.T建玉がexpected_closesに含まれておらず、本日unexpected_closesとして検出された。これは2026-12-18の13:15頃エントリーの建玉が、その日のレビュー記録作成時点の保有建玉リストに正しく反映されていなかった可能性があり、トレード実行自体のバグではなく展望記載プロセス側(review_tool記録)の見込み漏れと考えられる。同様にdaytradeの3697.Tもunexpected_closesだが、これは本日15:20のFORCED_EXIT(大引け強制決済、pnl+400円の小幅プラス)であり損失ではなく記録上の通常動作。",
+  "price_verified": "unverified",
+  "price_unverified_reason": "yfinance経由のYahoo Finance API(query1/query2.finance.yahoo.com, guce.yahoo.com, fc.yahoo.com)がこのセッションのネットワークプロキシポリシーで403 Forbiddenとなり、独立した価格データを取得できなかったため。",
+  "outlook": {
+   "next_trend": "up",
+   "expected_closes": [
+    {
+     "track": "top1",
+     "ticker": "9202.T"
+    }
+   ]
+  }
+ }
+}
