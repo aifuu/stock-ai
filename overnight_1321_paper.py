@@ -20,6 +20,12 @@ Design (GitHub schedule runs can be hours late):
   * Bars that are obviously broken (price off by more than BAD_BAR_RATIO from the
     median of the surrounding bars, e.g. Yahoo's 1/100 glitch of 2026-10-05/06)
     are dropped before anything is computed.
+  * Missing-session check (2026-12-22, Yahoo dropped the 12/21 1321/1570 daily
+    bars and merged that day's open into the 12/22 bar): when a TSE session is
+    missing between two bars, the run writes nothing and retries later. After
+    REPAIR_AFTER_SESSIONS sessions, the missing day and the next bar are rebuilt
+    from 60-minute bars and the rows that use them get data_note=repaired_60m
+    (60m values can differ from the official ones by up to ~1.5%).
 Note: the live order would use the 15:20 price for the signal; the record uses
 the daily close, which is the closest public value.
 """
@@ -44,12 +50,14 @@ PCT_MIN_PERIODS = 120
 PCT_THRESHOLD = 0.6
 BAD_BAR_RATIO = 0.3
 CLOSE_FINAL_HHMM = "15:45"
+REPAIR_AFTER_SESSIONS = 3
+REPAIRED_NOTE = "repaired_60m"
 TZ = ZoneInfo("Asia/Tokyo")
 
 COLUMNS = [
     "date", "close", "r5_pct", "r5_percentile", "signal", "status",
     "exit_date", "exit_open", "shares", "nights", "gross_pnl", "interest",
-    "net_pnl", "return_pct", "recorded_at",
+    "net_pnl", "return_pct", "recorded_at", "data_note",
 ]
 
 
@@ -90,8 +98,80 @@ def _final_bars(d: pd.DataFrame, now: datetime) -> pd.DataFrame:
     return d[d.index <= today]
 
 
-def build_rows(d: pd.DataFrame, now: datetime) -> list[dict]:
+def tse_sessions(start, end) -> list[pd.Timestamp]:
+    """TSE trading days: weekdays except Japanese holidays and Dec 31 - Jan 3."""
+    import jpholiday
+    out = []
+    for day in pd.bdate_range(pd.Timestamp(start).normalize(), pd.Timestamp(end).normalize()):
+        if jpholiday.is_holiday(day.date()):
+            continue
+        if (day.month == 12 and day.day == 31) or (day.month == 1 and day.day <= 3):
+            continue
+        out.append(day)
+    return out
+
+
+def session_gaps(d: pd.DataFrame, now: datetime) -> list[pd.Timestamp]:
+    """Sessions missing BETWEEN bars (a missing latest day is normal lag, not a gap)."""
+    final = _final_bars(d, now)
+    if final.empty:
+        return []
+    start = pd.Timestamp(START_DATE) - pd.tseries.offsets.BDay(10)
+    have = set(final.index)
+    last = final.index.max()
+    return [s for s in tse_sessions(start, last) if s not in have]
+
+
+def intraday_daily(df: pd.DataFrame) -> pd.DataFrame:
+    """Daily Open/Close from 60-minute bars (first open, last close per JST day)."""
+    if df is None or len(df) == 0:
+        return pd.DataFrame(columns=["Open", "Close"])
+    x = df[["Open", "Close"]].dropna()
+    idx = pd.DatetimeIndex(x.index)
+    if idx.tz is not None:
+        idx = idx.tz_convert(TZ)
+    x = x.copy()
+    x.index = idx
+    g = x.groupby(pd.to_datetime(idx.date))
+    out = pd.DataFrame({"Open": g["Open"].first(), "Close": g["Close"].last()})
+    return out[(out["Open"] > 0) & (out["Close"] > 0)]
+
+
+def verify_bars(d: pd.DataFrame, now: datetime, intraday_downloader) -> tuple[pd.DataFrame | None, set]:
+    """Return (bars, repaired dates), or (None, set()) when the run must not write."""
+    gaps = session_gaps(d, now)
+    if not gaps:
+        return d, set()
+    sessions_now = tse_sessions(min(gaps), now.date())
+    if any(len([s for s in sessions_now if s > g]) < REPAIR_AFTER_SESSIONS for g in gaps):
+        print(f"⚠️ missing TSE session(s) {[g.strftime('%Y-%m-%d') for g in gaps]}: not writing, retry later")
+        return None, set()
+    intra = intraday_daily(intraday_downloader(TICKER))
+    fix = set()
+    for g in gaps:
+        if g not in intra.index:
+            # no 60m bars either: treat as a day without trading (e.g. an exchange outage)
+            print(f"⚠️ {g.strftime('%Y-%m-%d')}: no daily or 60m bars, treated as no trading")
+            continue
+        later = d.index[d.index > g]
+        fix.add(g)
+        if len(later):
+            fix.add(later[0])          # its Open was merged from the missing day
+    if not fix:
+        return d, set()
+    if not all(f in intra.index for f in fix):
+        print(f"⚠️ cannot repair {sorted(f.strftime('%Y-%m-%d') for f in fix)} from 60m bars: not writing")
+        return None, set()
+    out = d.copy()
+    for f in fix:
+        out.loc[f, ["Open", "Close"]] = intra.loc[f, ["Open", "Close"]].values
+    print(f"🔧 repaired from 60m bars: {sorted(f.strftime('%Y-%m-%d') for f in fix)}")
+    return out.sort_index(), fix
+
+
+def build_rows(d: pd.DataFrame, now: datetime, repaired: set | None = None) -> list[dict]:
     """Decision rows for every final bar on/after START_DATE."""
+    repaired = repaired or set()
     final = _final_bars(add_signal(d), now)
     nxt_open = d["Open"].shift(-1)
     nxt_date = pd.Series(d.index, index=d.index).shift(-1)
@@ -102,7 +182,8 @@ def build_rows(d: pd.DataFrame, now: datetime) -> list[dict]:
         row = {c: "" for c in COLUMNS}
         row.update(date=t.strftime("%Y-%m-%d"), close=round(float(r["Close"]), 4),
                    r5_pct=round(float(r["r5"]) * 100, 4), r5_percentile=round(float(r["pct"]), 4),
-                   signal=bool(r["signal"]), recorded_at=now.strftime("%Y-%m-%dT%H:%M:%S"))
+                   signal=bool(r["signal"]), recorded_at=now.strftime("%Y-%m-%dT%H:%M:%S"),
+                   data_note=REPAIRED_NOTE if t in repaired else "")
         if not r["signal"]:
             row["status"] = "NO_SIGNAL"
             rows.append(row)
@@ -115,6 +196,8 @@ def build_rows(d: pd.DataFrame, now: datetime) -> list[dict]:
             row["status"] = "OPEN"
             rows.append(row)
             continue
+        if exit_date in repaired:
+            row["data_note"] = REPAIRED_NOTE
         nights = int((exit_date - t).days)
         gross = shares * (float(exit_open) - float(r["Close"]))
         interest = shares * float(r["Close"]) * MARGIN_RATE_PER_YEAR * nights / 365
@@ -153,13 +236,25 @@ def download(ticker: str = TICKER) -> pd.DataFrame:
     return d
 
 
-def run(now: datetime | None = None, downloader=download, path: str = HISTORY_FILE) -> pd.DataFrame:
+def download_intraday(ticker: str = TICKER) -> pd.DataFrame:
+    import yfinance as yf
+    d = yf.download(ticker, period="60d", interval="60m", auto_adjust=False, progress=False)
+    if isinstance(d.columns, pd.MultiIndex):
+        d.columns = d.columns.get_level_values(0)
+    return d
+
+
+def run(now: datetime | None = None, downloader=download, path: str = HISTORY_FILE,
+        intraday_downloader=download_intraday) -> pd.DataFrame:
     now = now or datetime.now(TZ)
     bars = clean_bars(downloader(TICKER))
     if bars.empty:
         print("⚠️ 1321 daily bars unavailable; history unchanged")
         return load_history(path)
-    merged = merge(load_history(path), build_rows(bars, now))
+    bars, repaired = verify_bars(bars, now, intraday_downloader)
+    if bars is None:
+        return load_history(path)
+    merged = merge(load_history(path), build_rows(bars, now, repaired))
     merged.to_csv(path, index=False, encoding="utf-8-sig")
     closed = merged[merged["status"] == "CLOSED"]
     total = pd.to_numeric(closed["net_pnl"], errors="coerce").sum() if len(closed) else 0.0

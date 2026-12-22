@@ -144,5 +144,76 @@ class BuildAndMerge(TmpCwd):
         self.assertEqual(len(h1), len(h2))
 
 
+def session_bars(n=300, end="2026-12-22", seed=0):
+    """Bars on real TSE sessions (holidays and Dec 31 - Jan 3 excluded)."""
+    days = ov.tse_sessions(pd.Timestamp(end) - pd.Timedelta(days=int(n * 1.6)), end)[-n:]
+    c = pd.Series(trending(len(days), seed), index=pd.DatetimeIndex(days), dtype=float)
+    return pd.DataFrame({"Open": c.shift(1).fillna(c.iloc[0]) * 1.001, "Close": c})
+
+
+def intraday_of(daily, shift=1.002):
+    """60m-like bars (09:00 open, 15:00 close) for the given daily bars, slightly off."""
+    rows = []
+    for day, r in daily.iterrows():
+        rows.append((pd.Timestamp(day).tz_localize(TZ) + pd.Timedelta(hours=9), r["Open"] * shift, r["Open"] * shift))
+        rows.append((pd.Timestamp(day).tz_localize(TZ) + pd.Timedelta(hours=15), r["Close"] * shift, r["Close"] * shift))
+    return pd.DataFrame(rows, columns=["t", "Open", "Close"]).set_index("t")
+
+
+class MissingSession(TmpCwd):
+    """2026-12-22: Yahoo dropped the 12/21 bar and merged its open into 12/22."""
+
+    def setUp(self):
+        super().setUp()
+        self.full = session_bars()
+        ov.START_DATE = "2026-12-14"
+        self.broken = self.full.drop(pd.Timestamp("2026-12-21")).copy()
+        self.broken.loc["2026-12-22", "Open"] = self.full.loc["2026-12-21", "Open"]
+
+    def _run(self, df, now, intra=None):
+        intra = intra if intra is not None else intraday_of(self.full)
+        return ov.run(now=now, downloader=lambda t: df, path="h.csv", intraday_downloader=lambda t: intra)
+
+    def test_calendar_skips_holidays_and_year_end(self):
+        s = ov.tse_sessions("2026-12-28", "2027-01-12")
+        got = [d.strftime("%m-%d") for d in s]
+        self.assertEqual(got, ["12-28", "12-29", "12-30", "01-04", "01-05", "01-06", "01-07", "01-08", "01-12"])
+
+    def test_gap_detected_but_latest_missing_is_not_a_gap(self):
+        now = datetime(2026, 12, 22, 18, 0, tzinfo=TZ)
+        self.assertEqual(ov.session_gaps(self.broken, now), [pd.Timestamp("2026-12-21")])
+        self.assertEqual(ov.session_gaps(self.full.drop(pd.Timestamp("2026-12-22")), now), [])
+
+    def test_recent_gap_writes_nothing(self):
+        h = self._run(self.broken, datetime(2026, 12, 23, 2, 0, tzinfo=TZ))
+        self.assertEqual(len(h), 0)
+        self.assertFalse(os.path.exists("h.csv"))
+
+    def test_old_gap_repaired_from_60m_and_flagged(self):
+        later = session_bars(end="2026-12-25")
+        broken = later.drop(pd.Timestamp("2026-12-21")).copy()
+        broken.loc["2026-12-22", "Open"] = later.loc["2026-12-21", "Open"]
+        self.full = later
+        h = self._run(broken, datetime(2026, 12, 25, 18, 0, tzinfo=TZ)).set_index("date")
+        self.assertIn("2026-12-21", h.index)
+        self.assertEqual(h.at["2026-12-21", "data_note"], "repaired_60m")
+        self.assertAlmostEqual(float(h.at["2026-12-21", "close"]), later.loc["2026-12-21", "Close"] * 1.002, places=3)
+        self.assertEqual(h.at["2026-12-22", "data_note"], "repaired_60m")
+        self.assertEqual(h.at["2026-12-17", "data_note"], "")
+
+    def test_old_gap_without_60m_data_is_treated_as_no_trading(self):
+        later = session_bars(end="2026-12-25")
+        broken = later.drop(pd.Timestamp("2026-12-21"))
+        intra = intraday_of(later.drop(pd.Timestamp("2026-12-21")))
+        h = self._run(broken, datetime(2026, 12, 25, 18, 0, tzinfo=TZ), intra=intra)
+        self.assertNotIn("2026-12-21", list(h["date"]))
+        self.assertIn("2026-12-22", list(h["date"]))
+
+    def test_no_gap_unchanged_behaviour(self):
+        h = self._run(self.full, datetime(2026, 12, 22, 18, 0, tzinfo=TZ))
+        self.assertEqual(list(h["date"])[-1], "2026-12-22")
+        self.assertTrue((h["data_note"].fillna("") == "").all())
+
+
 if __name__ == "__main__":
     unittest.main()
