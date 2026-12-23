@@ -1,0 +1,153 @@
+{
+ "schema": 1,
+ "date": "2026-12-23",
+ "generated_at": "2026-12-23T15:50:48+09:00",
+ "decision": {
+  "date": "2026-12-23",
+  "trend": "up",
+  "trend_reason": "MA5=60770.0 >= MA20=59701.0 [壊れた先物日足8本を60分足で補正: 12-10,12-11,12-14,12-15,12-16,12-17,12-18,12-21]",
+  "trend_data_as_of": "2026-12-22",
+  "ma_short": 60770.0,
+  "ma_long": 59701.0,
+  "last_confirmed_close": 61080.0,
+  "last_confirmed_change_pct": -0.007152145643693153,
+  "policy_file": "strategy_policy_up.json",
+  "policy_hash": "cfe6da4cc960",
+  "entry_allowed": true,
+  "entry_block_reason": null,
+  "intraday_crash_brake": false,
+  "crash_brake_reason": null
+ },
+ "closed_today": [
+  {
+   "track": "daytrade",
+   "ticker": "3697.T",
+   "company": null,
+   "direction": "BUY",
+   "entry_date": "2026-12-23",
+   "entry_time": "10:00",
+   "entry_price": 1242.0,
+   "exit_date": "2026-12-23",
+   "exit_time": "15:20",
+   "exit_price": 1250.0,
+   "shares": 400.0,
+   "result": "FORCED_EXIT",
+   "pnl": 3200.0
+  }
+ ],
+ "pnl_by_track": {
+  "daytrade": 3200.0
+ },
+ "losses": [],
+ "positions": [
+  {
+   "ticker": "9202.T",
+   "company": "ANAホールディングス",
+   "direction": "BUY",
+   "entry_date": "2026-12-18",
+   "entry_time": "13:15",
+   "entry_price": 3439.0,
+   "shares": 100,
+   "tp": 3684.9651295618896,
+   "sl": 3357.01162347937,
+   "hold_days": 3,
+   "current_price": 3532.0,
+   "unrealized_pnl": 8916.595,
+   "track": "top1"
+  },
+  {
+   "ticker": "3697.T",
+   "company": "SHIFT",
+   "direction": "BUY",
+   "entry_date": "2026-12-22",
+   "entry_time": "09:05",
+   "entry_price": 1257.5,
+   "shares": 400,
+   "tp": 1529.769121779519,
+   "sl": 1189.4327195551202,
+   "hold_days": 3,
+   "current_price": 1251.0,
+   "unrealized_pnl": -3151.87,
+   "track": "top1"
+  }
+ ],
+ "capital": {
+  "top1": {
+   "capital": 1161092.2644408203,
+   "peak": 1380456.1837484099,
+   "dd_pct": 15.891
+  },
+  "macd_top": {
+   "capital": 1093325.2300000002,
+   "peak": 1115745.4725000001,
+   "dd_pct": 2.009
+  },
+  "macd_mid": {
+   "capital": 1034012.0175000002,
+   "peak": 1071501.6775000002,
+   "dd_pct": 3.499
+  },
+  "macd_bottom": {
+   "capital": 1023088.945,
+   "peak": 1042215.6075,
+   "dd_pct": 1.835
+  }
+ },
+ "history_counts": {
+  "top1": 30,
+  "daytrade": 62,
+  "macd_top": 23,
+  "macd_mid": 10,
+  "macd_bottom": 8
+ },
+ "cadence": {
+  "status": "ok",
+  "commits": 89,
+  "first": "08:13",
+  "last": "15:30",
+  "max_gap_min": 6,
+  "gaps_over_threshold": [],
+  "threshold_min": 12
+ },
+ "previous_outlook_grade": {
+  "status": "graded",
+  "previous_date": "2026-12-22",
+  "trend": {
+   "predicted": "up",
+   "actual": "up",
+   "hit": true
+  },
+  "expected_closes": [
+   {
+    "track": "top1",
+    "ticker": "9202.T",
+    "closed": false,
+    "still_open": true
+   }
+  ],
+  "unexpected_closes": [
+   {
+    "track": "daytrade",
+    "ticker": "3697.T"
+   }
+  ],
+  "closes_hit": 0,
+  "closes_expected": 1
+ },
+ "review": {
+  "kaiko": "本日(12/23)は損失なし。デイトレ(3697.T シフトHD BUY)が10:00寄り後エントリーし、15:20にFORCED_EXITで決済、+3,200円の利益。TOP1は9202.T(ANA HD)を12/18から継続保有、本日終値ベースで含み益+8,917円。",
+  "tenbou": "先物MA5=60770>=MA20=59701で地合いは引き続き上昇トレンド判定(entry_allowed)。保有中の9202.TはBUY、TP3684.97/SL3357.01(現在値3532で未到達)、hold_days=3に達しているため、システム設計上は翌営業日(12/24)実行時に前日(本日)終値ベースのHOLD_LIMITロールバック決済が見込まれる。",
+  "kensho": "記録・稼働に不審点なし。cadence正常(gap無し、最大ギャップ6分)、ai-stock-scan/profit-optimizer-validation のワークフローは直近すべてsuccess。前日(12/22)outlookの9202.T expected_close(still_open)は、HOLD_LIMIT判定が『当日ではなく翌営業日の日足ロールバックで確定する』既知の設計(2026-11-26修正コメント参照)によるもので異常ではない。daytrade 3697.Tのunexpected_closeは、当日新規建て→当日決済のデイトレード特性上、前日時点の予測対象に含められないための分類上の扱いであり問題なし。",
+  "price_verified": "not_needed",
+  "price_unverified_reason": "",
+  "outlook": {
+   "next_trend": "up",
+   "expected_closes": [
+    {
+     "track": "top1",
+     "ticker": "9202.T"
+    }
+   ]
+  }
+ }
+}
