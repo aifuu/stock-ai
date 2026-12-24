@@ -1,0 +1,169 @@
+{
+ "schema": 1,
+ "date": "2026-12-24",
+ "generated_at": "2026-12-24T15:51:24+09:00",
+ "decision": {
+  "date": "2026-12-24",
+  "trend": "up",
+  "trend_reason": "MA5=61203.0 >= MA20=59885.2 [壊れた先物日足9本を60分足で補正: 12-10,12-11,12-14,12-15,12-16,12-17,12-18,12-21,12-22]",
+  "trend_data_as_of": "2026-12-23",
+  "ma_short": 61203.0,
+  "ma_long": 59885.25,
+  "last_confirmed_close": 61205.0,
+  "last_confirmed_change_pct": 0.003936684983187,
+  "policy_file": "strategy_policy_up.json",
+  "policy_hash": "cfe6da4cc960",
+  "entry_allowed": true,
+  "entry_block_reason": null,
+  "intraday_crash_brake": false,
+  "crash_brake_reason": null
+ },
+ "closed_today": [
+  {
+   "track": "top1",
+   "ticker": "9202.T",
+   "company": "ANAホールディングス",
+   "direction": "BUY",
+   "entry_date": "2026-12-18",
+   "entry_time": "13:15",
+   "entry_price": 3439.0,
+   "exit_date": "2026-12-23",
+   "exit_time": "15:30",
+   "exit_price": 3533.0,
+   "shares": 100.0,
+   "result": "HOLD_LIMIT",
+   "pnl": 9016.54
+  },
+  {
+   "track": "daytrade",
+   "ticker": "3697.T",
+   "company": null,
+   "direction": "BUY",
+   "entry_date": "2026-12-24",
+   "entry_time": "10:00",
+   "entry_price": 1280.0,
+   "exit_date": "2026-12-24",
+   "exit_time": "15:20",
+   "exit_price": 1294.5,
+   "shares": 400.0,
+   "result": "FORCED_EXIT",
+   "pnl": 5800.0
+  }
+ ],
+ "pnl_by_track": {
+  "top1": 9016.54,
+  "daytrade": 5800.0
+ },
+ "losses": [],
+ "positions": [
+  {
+   "ticker": "3697.T",
+   "company": "SHIFT",
+   "direction": "BUY",
+   "entry_date": "2026-12-22",
+   "entry_time": "09:05",
+   "entry_price": 1257.5,
+   "shares": 400,
+   "tp": 1529.769121779519,
+   "sl": 1189.4327195551202,
+   "hold_days": 3,
+   "current_price": 1298.0,
+   "unrealized_pnl": 15637.79,
+   "track": "top1"
+  },
+  {
+   "ticker": "6701.T",
+   "company": "日本電気",
+   "direction": "BUY",
+   "entry_date": "2026-12-24",
+   "entry_time": "09:05",
+   "entry_price": 5760.0,
+   "shares": 100,
+   "tp": 6546.770456123809,
+   "sl": 5563.307385969048,
+   "hold_days": 3,
+   "current_price": 5856.0,
+   "unrealized_pnl": 8961.12,
+   "track": "top1"
+  }
+ ],
+ "capital": {
+  "top1": {
+   "capital": 1170108.8044408204,
+   "peak": 1380456.1837484099,
+   "dd_pct": 15.238
+  },
+  "macd_top": {
+   "capital": 1093325.2300000002,
+   "peak": 1115745.4725000001,
+   "dd_pct": 2.009
+  },
+  "macd_mid": {
+   "capital": 1034012.0175000002,
+   "peak": 1071501.6775000002,
+   "dd_pct": 3.499
+  },
+  "macd_bottom": {
+   "capital": 1023088.945,
+   "peak": 1042215.6075,
+   "dd_pct": 1.835
+  }
+ },
+ "history_counts": {
+  "top1": 31,
+  "daytrade": 63,
+  "macd_top": 23,
+  "macd_mid": 10,
+  "macd_bottom": 8
+ },
+ "cadence": {
+  "status": "ok",
+  "commits": 89,
+  "first": "08:13",
+  "last": "15:30",
+  "max_gap_min": 6,
+  "gaps_over_threshold": [],
+  "threshold_min": 12
+ },
+ "previous_outlook_grade": {
+  "status": "graded",
+  "previous_date": "2026-12-23",
+  "trend": {
+   "predicted": "up",
+   "actual": "up",
+   "hit": true
+  },
+  "expected_closes": [
+   {
+    "track": "top1",
+    "ticker": "9202.T",
+    "closed": true,
+    "still_open": false
+   }
+  ],
+  "unexpected_closes": [
+   {
+    "track": "daytrade",
+    "ticker": "3697.T"
+   }
+  ],
+  "closes_hit": 1,
+  "closes_expected": 1
+ },
+ "review": {
+  "kaiko": "本日は全トラック(top1/daytrade/macd top・mid・bottom)で損失決済なし。TOP1は6701.T(日本電気)を新規買い建て(現時点含み益+8,961円)、既存の3697.T(SHIFT)も含み益+15,638円で継続保有。デイトレは3697.Tを10:00買い→15:20強制決済で+5,800円の利益。地合いは先物MA5(61203)>MA20(59885)で上昇トレンドと判定され、買い戦略が機能した日だった。",
+  "tenbou": "先物MA5(61203.0)がMA20(59885.3)を上回っており、前日比+0.39%。急騰補助(+1.5%)には届かないが、素直なMA判定ベースでは翌営業日(2026-12-25)も上昇トレンド継続の見込み。保有中の3697.T(SHIFT、SL1189.4/TP1529.8)は建玉からの保有日数(2026-12-22エントリー、hold_days=3)の上限に達するため、2026-12-25にHOLD_LIMITで決済される可能性が高い。6701.T(日本電気、SL5563.3/TP6546.8)は本日エントリーのため明日は継続保有の見込み。",
+  "kensho": "本日は損失がないため価格照合は必須要件ではないが、記録上の不審点は確認していない。review_tool.pyのsnapshotでcadence.status=ok(最大ギャップ6分、閾値12分未満)、損失ゼロ、過去システム異常(JSON破損等)の兆候なし。",
+  "price_verified": "not_needed",
+  "price_unverified_reason": "",
+  "outlook": {
+   "next_trend": "up",
+   "expected_closes": [
+    {
+     "track": "top1",
+     "ticker": "3697.T"
+    }
+   ]
+  }
+ }
+}
