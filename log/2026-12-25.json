@@ -1,0 +1,153 @@
+{
+ "schema": 1,
+ "date": "2026-12-25",
+ "generated_at": "2026-12-25T15:50:56+09:00",
+ "decision": {
+  "date": "2026-12-25",
+  "trend": "up",
+  "trend_reason": "MA5=61211.0 >= MA20=60063.0 [壊れた先物日足10本を60分足で補正: 12-10,12-11,12-14,12-15,12-16,12-17,12-18,12-21,12-22,12-23]",
+  "trend_data_as_of": "2026-12-24",
+  "ma_short": 61211.0,
+  "ma_long": 60063.0,
+  "last_confirmed_close": 60955.0,
+  "last_confirmed_change_pct": -0.0031888798037612576,
+  "policy_file": "strategy_policy_up.json",
+  "policy_hash": "cfe6da4cc960",
+  "entry_allowed": true,
+  "entry_block_reason": null,
+  "intraday_crash_brake": false,
+  "crash_brake_reason": null
+ },
+ "closed_today": [
+  {
+   "track": "daytrade",
+   "ticker": "3697.T",
+   "company": null,
+   "direction": "BUY",
+   "entry_date": "2026-12-25",
+   "entry_time": "10:00",
+   "entry_price": 1327.0,
+   "exit_date": "2026-12-25",
+   "exit_time": "15:21",
+   "exit_price": 1338.0,
+   "shares": 400.0,
+   "result": "FORCED_EXIT",
+   "pnl": 4400.0
+  }
+ ],
+ "pnl_by_track": {
+  "daytrade": 4400.0
+ },
+ "losses": [],
+ "positions": [
+  {
+   "ticker": "3697.T",
+   "company": "SHIFT",
+   "direction": "BUY",
+   "entry_date": "2026-12-22",
+   "entry_time": "09:05",
+   "entry_price": 1257.5,
+   "shares": 400,
+   "tp": 1529.769121779519,
+   "sl": 1189.4327195551202,
+   "hold_days": 3,
+   "current_price": 1337.0,
+   "unrealized_pnl": 31229.21,
+   "track": "top1"
+  },
+  {
+   "ticker": "6701.T",
+   "company": "日本電気",
+   "direction": "BUY",
+   "entry_date": "2026-12-24",
+   "entry_time": "09:05",
+   "entry_price": 5760.0,
+   "shares": 100,
+   "tp": 6546.770456123809,
+   "sl": 5563.307385969048,
+   "hold_days": 3,
+   "current_price": 5945.0,
+   "unrealized_pnl": 17856.225000000002,
+   "track": "top1"
+  }
+ ],
+ "capital": {
+  "top1": {
+   "capital": 1170108.8044408204,
+   "peak": 1380456.1837484099,
+   "dd_pct": 15.238
+  },
+  "macd_top": {
+   "capital": 1093325.2300000002,
+   "peak": 1115745.4725000001,
+   "dd_pct": 2.009
+  },
+  "macd_mid": {
+   "capital": 1034012.0175000002,
+   "peak": 1071501.6775000002,
+   "dd_pct": 3.499
+  },
+  "macd_bottom": {
+   "capital": 1023088.945,
+   "peak": 1042215.6075,
+   "dd_pct": 1.835
+  }
+ },
+ "history_counts": {
+  "top1": 31,
+  "daytrade": 64,
+  "macd_top": 23,
+  "macd_mid": 10,
+  "macd_bottom": 8
+ },
+ "cadence": {
+  "status": "ok",
+  "commits": 89,
+  "first": "08:12",
+  "last": "15:30",
+  "max_gap_min": 7,
+  "gaps_over_threshold": [],
+  "threshold_min": 12
+ },
+ "previous_outlook_grade": {
+  "status": "graded",
+  "previous_date": "2026-12-24",
+  "trend": {
+   "predicted": "up",
+   "actual": "up",
+   "hit": true
+  },
+  "expected_closes": [
+   {
+    "track": "top1",
+    "ticker": "3697.T",
+    "closed": false,
+    "still_open": true
+   }
+  ],
+  "unexpected_closes": [
+   {
+    "track": "daytrade",
+    "ticker": "3697.T"
+   }
+  ],
+  "closes_hit": 0,
+  "closes_expected": 1
+ },
+ "review": {
+  "kaiko": "本日(12/25)は損失なし。デイトレ track の 3697.T が FORCED_EXIT(当日引け強制決済)で +4,400円の利益。日経先物トレンドは前日予測どおり「上昇」が的中。TOP1の建玉(3697.T, 6701.T)はともに含み益(+31,229円 / +17,856円)。",
+  "tenbou": "翌営業日(12/28月)は先物MA5(61,211)>MA20(60,063)で上昇バイアス継続、前日比-0.32%と小幅なため急騰・急落補助(±1.5%)には届かない見込み。TOP1の3697.Tはhold_days=3で保有上限に近づいており次回判定で決済(HOLD_LIMIT)の可能性、6701.Tは継続保有見込み。",
+  "kensho": "損失が無いため価格照合は不要(not_needed)。cadence正常(gap無し、最大7分)。前日展望でtop1 3697.Tの決済を見込んでいたが本日時点でstill_open(未決済)。一方デイトレtrackの同一銘柄3697.Tが本日unexpected_closeとして検出されたが、これはデイトレ track特有の当日引け強制決済(別track・別ポジション)によるもので、記録上の不審点やバグではないと判断。",
+  "price_verified": "not_needed",
+  "price_unverified_reason": "",
+  "outlook": {
+   "next_trend": "up",
+   "expected_closes": [
+    {
+     "track": "top1",
+     "ticker": "3697.T"
+    }
+   ]
+  }
+ }
+}
