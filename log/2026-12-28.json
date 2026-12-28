@@ -1,0 +1,192 @@
+{
+ "schema": 1,
+ "date": "2026-12-28",
+ "generated_at": "2026-12-28T15:50:37+09:00",
+ "decision": {
+  "date": "2026-12-28",
+  "trend": "up",
+  "trend_reason": "MA5=61211.0 >= MA20=60063.0 [壊れた先物日足11本を60分足で補正: 12-10,12-11,12-14,12-15,12-16,12-17,12-18,12-21,12-22,12-23,12-24]",
+  "trend_data_as_of": "2026-12-24",
+  "ma_short": 61211.0,
+  "ma_long": 60063.0,
+  "last_confirmed_close": 60955.0,
+  "last_confirmed_change_pct": -0.0031888798037612576,
+  "policy_file": "strategy_policy_up.json",
+  "policy_hash": "cfe6da4cc960",
+  "entry_allowed": true,
+  "entry_block_reason": null,
+  "intraday_crash_brake": true,
+  "crash_brake_reason": "場中 59995.0 / 前日確定 60955.0 = -1.57% <= -1.5%"
+ },
+ "closed_today": [
+  {
+   "track": "top1",
+   "ticker": "3697.T",
+   "company": "SHIFT",
+   "direction": "BUY",
+   "entry_date": "2026-12-22",
+   "entry_time": "09:05",
+   "entry_price": 1257.5,
+   "exit_date": "2026-12-25",
+   "exit_time": "15:30",
+   "exit_price": 1342.0,
+   "shares": 400.0,
+   "result": "HOLD_LIMIT",
+   "pnl": 33228.11
+  },
+  {
+   "track": "daytrade",
+   "ticker": "2871.T",
+   "company": null,
+   "direction": "BUY",
+   "entry_date": "2026-12-28",
+   "entry_time": "10:00",
+   "entry_price": 2584.0,
+   "exit_date": "2026-12-28",
+   "exit_time": "10:15",
+   "exit_price": 2625.785714285714,
+   "shares": 300.0,
+   "result": "TP",
+   "pnl": 12535.714285714266
+  },
+  {
+   "track": "daytrade",
+   "ticker": "3697.T",
+   "company": null,
+   "direction": "BUY",
+   "entry_date": "2026-12-28",
+   "entry_time": "10:45",
+   "entry_price": 1302.5,
+   "exit_date": "2026-12-28",
+   "exit_time": "15:20",
+   "exit_price": 1303.0,
+   "shares": 400.0,
+   "result": "FORCED_EXIT",
+   "pnl": 200.0
+  }
+ ],
+ "pnl_by_track": {
+  "top1": 33228.11,
+  "daytrade": 12735.71
+ },
+ "losses": [],
+ "positions": [
+  {
+   "ticker": "6701.T",
+   "company": "日本電気",
+   "direction": "BUY",
+   "entry_date": "2026-12-24",
+   "entry_time": "09:05",
+   "entry_price": 5760.0,
+   "shares": 100,
+   "tp": 6546.770456123809,
+   "sl": 5563.307385969048,
+   "hold_days": 3,
+   "current_price": 5851.0,
+   "unrealized_pnl": 8461.395,
+   "track": "top1"
+  },
+  {
+   "ticker": "7203.T",
+   "company": "トヨタ自動車",
+   "direction": "BUY",
+   "entry_date": "2026-12-28",
+   "entry_time": "09:05",
+   "entry_price": 3545.0,
+   "shares": 100,
+   "tp": 3881.6758218254686,
+   "sl": 3460.8310445436327,
+   "hold_days": 3,
+   "current_price": 3540.0,
+   "unrealized_pnl": -889.6750000000001,
+   "track": "top1"
+  }
+ ],
+ "capital": {
+  "top1": {
+   "capital": 1203336.9144408205,
+   "peak": 1380456.1837484099,
+   "dd_pct": 12.83
+  },
+  "macd_top": {
+   "capital": 1093325.2300000002,
+   "peak": 1115745.4725000001,
+   "dd_pct": 2.009
+  },
+  "macd_mid": {
+   "capital": 1034012.0175000002,
+   "peak": 1071501.6775000002,
+   "dd_pct": 3.499
+  },
+  "macd_bottom": {
+   "capital": 1023088.945,
+   "peak": 1042215.6075,
+   "dd_pct": 1.835
+  }
+ },
+ "history_counts": {
+  "top1": 32,
+  "daytrade": 66,
+  "macd_top": 23,
+  "macd_mid": 10,
+  "macd_bottom": 8
+ },
+ "cadence": {
+  "status": "ok",
+  "commits": 89,
+  "first": "08:12",
+  "last": "15:30",
+  "max_gap_min": 6,
+  "gaps_over_threshold": [],
+  "threshold_min": 12
+ },
+ "previous_outlook_grade": {
+  "status": "graded",
+  "previous_date": "2026-12-25",
+  "trend": {
+   "predicted": "up",
+   "actual": "up",
+   "hit": true
+  },
+  "expected_closes": [
+   {
+    "track": "top1",
+    "ticker": "3697.T",
+    "closed": true,
+    "still_open": false
+   }
+  ],
+  "unexpected_closes": [
+   {
+    "track": "daytrade",
+    "ticker": "2871.T"
+   },
+   {
+    "track": "daytrade",
+    "ticker": "3697.T"
+   }
+  ],
+  "closes_hit": 1,
+  "closes_expected": 1
+ },
+ "review": {
+  "kaiko": "本日(2026-12-28)は損失なし。TOP1(profit_top10)は+33,228円、デイトレは+12,735円のプラス。デイトレで2871.T(買い、TP+12,536円)と3697.T(買い、FORCED_EXIT+200円)が当日中に新規建て→決済しており、前日展望の『unexpected_closes』はこの2件に該当するが、いずれもデイトレtrack特有の日計り仕掛け(前日時点で保有していなかった新規建玉)であり異常な決済ではない。なお14:25頃、先物が前日確定終値比-1.57%(閾値-1.5%)まで下落し急落補助(intraday_crash_brake)が発動したが、取引はすでに10:00/10:45に完了しておりこの日の建玉には影響なし。",
+  "tenbou": "先物(NIY=F)MA5=61211/MA20=60063(MA5>MA20、前日確定終値60955)のため翌営業日の基調判定は引き続き『up』寄りの見込み。ただし本日終盤に-1.57%の急落があったため、翌営業日の寄り付きで急落補助(-1.5%)が再発動し短期的にdirection_gateが変わる可能性はある。保有中のTOP1建玉は6701.T(含み益+8,461円)、7203.T(含み損-889円)で、通常のTP/SL・保有期限ルールに従い翌営業日以降も監視継続。ドローダウンは12.83%で10-20%帯のため新規建てのポジションサイズは50%縮小が継続適用中。",
+  "kensho": "損失なしのため価格照合は不要(not_needed)。cadence=ok(最大ギャップ6分、閾値12分以内)で記録抜けなし。ワークフロー(ai-stock-scan, profit-optimizer-validation)は直近分すべてsuccess。strategy_policy.jsonの内容は2026-09-16のAPPROVED版から変更なし(102日経過、最低保持期間30日を大きく上回り正常)。",
+  "price_verified": "not_needed",
+  "price_unverified_reason": "",
+  "outlook": {
+   "next_trend": "up",
+   "expected_closes": [
+    {
+     "track": "top1",
+     "ticker": "6701.T"
+    },
+    {
+     "track": "top1",
+     "ticker": "7203.T"
+    }
+   ]
+  }
+ }
+}
