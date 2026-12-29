@@ -1,0 +1,174 @@
+{
+ "schema": 1,
+ "date": "2026-12-29",
+ "generated_at": "2026-12-29T15:50:44+09:00",
+ "decision": {
+  "date": "2026-12-29",
+  "trend": "up",
+  "trend_reason": "MA5=61058.0 >= MA20=60149.5 [壊れた先物日足11本を60分足で補正: 12-10,12-11,12-14,12-15,12-16,12-17,12-18,12-21,12-22,12-23,12-24]",
+  "trend_data_as_of": "2026-12-28",
+  "ma_short": 61058.0,
+  "ma_long": 60149.5,
+  "last_confirmed_close": 60700.0,
+  "last_confirmed_change_pct": -0.004183413993929963,
+  "policy_file": "strategy_policy_up.json",
+  "policy_hash": "cfe6da4cc960",
+  "entry_allowed": true,
+  "entry_block_reason": null,
+  "intraday_crash_brake": false,
+  "crash_brake_reason": null
+ },
+ "closed_today": [
+  {
+   "track": "daytrade",
+   "ticker": "8001.T",
+   "company": null,
+   "direction": "BUY",
+   "entry_date": "2026-12-29",
+   "entry_time": "10:00",
+   "entry_price": 2369.0,
+   "exit_date": "2026-12-29",
+   "exit_time": "15:20",
+   "exit_price": 2371.5,
+   "shares": 400.0,
+   "result": "FORCED_EXIT",
+   "pnl": 1000.0
+  }
+ ],
+ "pnl_by_track": {
+  "daytrade": 1000.0
+ },
+ "losses": [],
+ "positions": [
+  {
+   "ticker": "6701.T",
+   "company": "日本電気",
+   "direction": "BUY",
+   "entry_date": "2026-12-24",
+   "entry_time": "09:05",
+   "entry_price": 5760.0,
+   "shares": 100,
+   "tp": 6546.770456123809,
+   "sl": 5563.307385969048,
+   "hold_days": 3,
+   "current_price": 6023.0,
+   "unrealized_pnl": 25651.935,
+   "track": "top1"
+  },
+  {
+   "ticker": "7203.T",
+   "company": "トヨタ自動車",
+   "direction": "BUY",
+   "entry_date": "2026-12-28",
+   "entry_time": "09:05",
+   "entry_price": 3545.0,
+   "shares": 100,
+   "tp": 3881.6758218254686,
+   "sl": 3460.8310445436327,
+   "hold_days": 3,
+   "current_price": 3558.0,
+   "unrealized_pnl": 909.335,
+   "track": "top1"
+  },
+  {
+   "ticker": "6305.T",
+   "company": "日立建機",
+   "direction": "SHORT",
+   "entry_date": "2026-12-29",
+   "entry_time": "09:55",
+   "entry_price": 1765.5,
+   "shares": 100,
+   "tp": 755.83729037954,
+   "sl": 2102.0542365401534,
+   "hold_days": 3,
+   "current_price": 1766.0,
+   "unrealized_pnl": -244.23250000000002,
+   "track": "top1"
+  }
+ ],
+ "capital": {
+  "top1": {
+   "capital": 1203336.9144408205,
+   "peak": 1380456.1837484099,
+   "dd_pct": 12.83
+  },
+  "macd_top": {
+   "capital": 1093325.2300000002,
+   "peak": 1115745.4725000001,
+   "dd_pct": 2.009
+  },
+  "macd_mid": {
+   "capital": 1034012.0175000002,
+   "peak": 1071501.6775000002,
+   "dd_pct": 3.499
+  },
+  "macd_bottom": {
+   "capital": 1023088.945,
+   "peak": 1042215.6075,
+   "dd_pct": 1.835
+  }
+ },
+ "history_counts": {
+  "top1": 32,
+  "daytrade": 67,
+  "macd_top": 23,
+  "macd_mid": 10,
+  "macd_bottom": 8
+ },
+ "cadence": {
+  "status": "ok",
+  "commits": 89,
+  "first": "08:13",
+  "last": "15:30",
+  "max_gap_min": 6,
+  "gaps_over_threshold": [],
+  "threshold_min": 12
+ },
+ "previous_outlook_grade": {
+  "status": "graded",
+  "previous_date": "2026-12-28",
+  "trend": {
+   "predicted": "up",
+   "actual": "up",
+   "hit": true
+  },
+  "expected_closes": [
+   {
+    "track": "top1",
+    "ticker": "6701.T",
+    "closed": false,
+    "still_open": true
+   },
+   {
+    "track": "top1",
+    "ticker": "7203.T",
+    "closed": false,
+    "still_open": true
+   }
+  ],
+  "unexpected_closes": [
+   {
+    "track": "daytrade",
+    "ticker": "8001.T"
+   }
+  ],
+  "closes_hit": 0,
+  "closes_expected": 2
+ },
+ "review": {
+  "kaiko": "本日(12/29)は損失なし。TOP1は6701.T(+25,652円)・7203.T(+909円)が含み益、新規に6305.T(日立建機、SHORT)を建てたが含み損-244円とごく僅か。デイトレは1トレードで+1,000円。日経先物は前日比-0.42%とわずかに下げたがMA5=61058>MA20=60149.5の上昇トレンド判定は継続。",
+  "tenbou": "翌営業日(12/30)もMA5がMA20を上回ったまま(乖離+約1.4%)であり、上昇トレンド判定が継続する可能性が高い。6701.Tは保有営業日数が上限(hold_days=3)に達するため翌営業日HOLD_LIMITでの決済が見込まれる。7203.T・6305.Tは保有初日〜浅く、TP/SLに近づいていないため当面保有継続の見込み。",
+  "kensho": "本日は決済(損失)が無く、価格照合の必要な事象も無い。cadenceはok(89コミット、08:13-15:30、最大ギャップ6分)で記録抜けなし。前営業日(12/28)展望の答え合わせはtrend的中(up/up)だが、期待した6701.T/7203.TのHOLD_LIMIT決済は実現せず両方still_open、かつ想定外にdaytrade 8001.Tが決済されていた。損失は伴わないため本日の記録ロジック異常とまでは言えないが、HOLD_LIMIT予測のずれが続く場合は要観察。",
+  "price_verified": "not_needed",
+  "price_unverified_reason": "",
+  "outlook": {
+   "next_trend": "up",
+   "expected_closes": [
+    {
+     "track": "top1",
+     "ticker": "6701.T"
+    }
+   ]
+  }
+ }
+}
