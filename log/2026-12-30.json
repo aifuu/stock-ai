@@ -1,0 +1,184 @@
+{
+ "schema": 1,
+ "date": "2026-12-30",
+ "generated_at": "2026-12-30T15:50:49+09:00",
+ "decision": {
+  "date": "2026-12-30",
+  "trend": "up",
+  "trend_reason": "MA5=60878.0 >= MA20=60181.0 [壊れた先物日足12本を60分足で補正: 12-10,12-11,12-14,12-15,12-16,12-17,12-18,12-21,12-22,12-23,12-24,12-28]",
+  "trend_data_as_of": "2026-12-29",
+  "ma_short": 60878.0,
+  "ma_long": 60181.0,
+  "last_confirmed_close": 60620.0,
+  "last_confirmed_change_pct": -0.0013179571663920475,
+  "policy_file": "strategy_policy_up.json",
+  "policy_hash": "cfe6da4cc960",
+  "entry_allowed": true,
+  "entry_block_reason": null,
+  "intraday_crash_brake": false,
+  "crash_brake_reason": null
+ },
+ "closed_today": [
+  {
+   "track": "top1",
+   "ticker": "6701.T",
+   "company": "日本電気",
+   "direction": "BUY",
+   "entry_date": "2026-12-24",
+   "entry_time": "09:05",
+   "entry_price": 5760.0,
+   "exit_date": "2026-12-29",
+   "exit_time": "15:30",
+   "exit_price": 6018.0,
+   "shares": 100.0,
+   "result": "HOLD_LIMIT",
+   "pnl": 25152.21
+  },
+  {
+   "track": "daytrade",
+   "ticker": "3697.T",
+   "company": null,
+   "direction": "BUY",
+   "entry_date": "2026-12-30",
+   "entry_time": "10:00",
+   "entry_price": 1350.0,
+   "exit_date": "2026-12-30",
+   "exit_time": "15:21",
+   "exit_price": 1392.5,
+   "shares": 400.0,
+   "result": "FORCED_EXIT",
+   "pnl": 17000.0
+  }
+ ],
+ "pnl_by_track": {
+  "top1": 25152.21,
+  "daytrade": 17000.0
+ },
+ "losses": [],
+ "positions": [
+  {
+   "ticker": "7203.T",
+   "company": "トヨタ自動車",
+   "direction": "BUY",
+   "entry_date": "2026-12-28",
+   "entry_time": "09:05",
+   "entry_price": 3545.0,
+   "shares": 100,
+   "tp": 3881.6758218254686,
+   "sl": 3460.8310445436327,
+   "hold_days": 3,
+   "current_price": 3620.0,
+   "unrealized_pnl": 7105.924999999999,
+   "track": "top1"
+  },
+  {
+   "ticker": "6305.T",
+   "company": "日立建機",
+   "direction": "SHORT",
+   "entry_date": "2026-12-29",
+   "entry_time": "09:55",
+   "entry_price": 1765.5,
+   "shares": 100,
+   "tp": 755.83729037954,
+   "sl": 2102.0542365401534,
+   "hold_days": 3,
+   "current_price": 1786.5,
+   "unrealized_pnl": -2295.36,
+   "track": "top1"
+  },
+  {
+   "ticker": "3697.T",
+   "company": "SHIFT",
+   "direction": "BUY",
+   "entry_date": "2026-12-30",
+   "entry_time": "09:05",
+   "entry_price": 1343.5,
+   "shares": 400,
+   "tp": 1585.834996130901,
+   "sl": 1282.916250967275,
+   "hold_days": 3,
+   "current_price": 1395.0,
+   "unrealized_pnl": 19997.53,
+   "track": "top1"
+  }
+ ],
+ "capital": {
+  "top1": {
+   "capital": 1228489.1244408204,
+   "peak": 1380456.1837484099,
+   "dd_pct": 11.008
+  },
+  "macd_top": {
+   "capital": 1093325.2300000002,
+   "peak": 1115745.4725000001,
+   "dd_pct": 2.009
+  },
+  "macd_mid": {
+   "capital": 1034012.0175000002,
+   "peak": 1071501.6775000002,
+   "dd_pct": 3.499
+  },
+  "macd_bottom": {
+   "capital": 1023088.945,
+   "peak": 1042215.6075,
+   "dd_pct": 1.835
+  }
+ },
+ "history_counts": {
+  "top1": 33,
+  "daytrade": 68,
+  "macd_top": 23,
+  "macd_mid": 10,
+  "macd_bottom": 8
+ },
+ "cadence": {
+  "status": "ok",
+  "commits": 89,
+  "first": "08:12",
+  "last": "15:30",
+  "max_gap_min": 7,
+  "gaps_over_threshold": [],
+  "threshold_min": 12
+ },
+ "previous_outlook_grade": {
+  "status": "graded",
+  "previous_date": "2026-12-29",
+  "trend": {
+   "predicted": "up",
+   "actual": "up",
+   "hit": true
+  },
+  "expected_closes": [
+   {
+    "track": "top1",
+    "ticker": "6701.T",
+    "closed": true,
+    "still_open": false
+   }
+  ],
+  "unexpected_closes": [
+   {
+    "track": "daytrade",
+    "ticker": "3697.T"
+   }
+  ],
+  "closes_hit": 1,
+  "closes_expected": 1
+ },
+ "review": {
+  "kaiko": "本日(12/30)は損失なし。デイトレ3697.Tが09:55buy→15:20sell(FORCED_EXIT)で+17,000円、TOP10の6701.Tが前日展望どおり決済(closed=true)。日経先物は前日比-0.13%とほぼ横ばいで小幅続伸トレンド。",
+  "tenbou": "先物MA5=60878/MA20=60181で上昇トレンド継続中だが、MA5がMA20へ接近しつつありギャップ縮小(697pt、前日は909pt)。急騰補助(+1.5%)には届きにくく、翌営業日もtrend=up想定だが反転監視が必要。保有中の7203.T(12/28建、hold_days=3で最も古い)がHOLD_LIMIT接近と見られ、翌営業日の決済候補。",
+  "kensho": "損失なしのため価格照合は必須要件外。",
+  "price_verified": "not_needed",
+  "price_unverified_reason": "",
+  "outlook": {
+   "next_trend": "up",
+   "expected_closes": [
+    {
+     "track": "top1",
+     "ticker": "7203.T"
+    }
+   ]
+  }
+ }
+}
